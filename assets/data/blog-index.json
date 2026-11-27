@@ -1,5 +1,80 @@
 [
   {
+    "title": "《灰潮之上》：一百二十个固定五秒",
+    "url": "/inside/blogs/blog/weekly/weekly-2026-11-27-animatic.html",
+    "date": "2026-11-27",
+    "tags": [
+      "周记",
+      "minimaxh3",
+      "影视化"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "说好重跑一百六十张关键帧，最后改成把四十个分镜铺成一百二十个固定五秒的镜头：十分钟片子、逐句字幕、程序化音床，交付三份成片——一支能看全片的动态分镜。"
+  },
+  {
+    "title": "2026-11-21 – 11-27 周记：概览",
+    "url": "/inside/blogs/blog/weekly/weekly-2026-11-27-overview.html",
+    "date": "2026-11-27",
+    "tags": [
+      "周记",
+      "项目"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "九个项目目录、一百五十三段会话，一百一十六段压在同一个仓库里：把「多个 Agent 同时用真实鼠标」从演示拆成验收项，顺手交出一支十分钟的动态分镜。"
+  },
+  {
+    "title": "多 Agent 真实多鼠标：把「演示看起来对」拆成验收项",
+    "url": "/inside/blogs/blog/weekly/weekly-2026-11-27-cyble.html",
+    "date": "2026-11-27",
+    "tags": [
+      "周记",
+      "DSH",
+      "插件",
+      "多智能体"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "五天一百一十六段会话，把一个「多个 Agent 各用一只真实鼠标」的演示，拆成五张验收卡：三张结清，一张被自己推翻——屏幕上十条漂亮轨迹是脚本画的，不是 Agent 点的。"
+  },
+  {
+    "title": "杂项：一颗 CPU、一个网关和一堆短会话",
+    "url": "/inside/blogs/blog/weekly/weekly-2026-11-27-others.html",
+    "date": "2026-11-27",
+    "tags": [
+      "周记",
+      "课业",
+      "杂项"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "两份实验报告、一次降压超频、一段九十三消息的画面放大工具排查，加上剪贴板、系统盘幽灵文件和十几段「凭直觉挑整数」的小测试。"
+  },
+  {
+    "title": "QQbot：把「兜底」删掉",
+    "url": "/inside/blogs/blog/weekly/weekly-2026-11-27-qqbot.html",
+    "date": "2026-11-27",
+    "tags": [
+      "周记",
+      "QQbot",
+      "运维"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "「嗯？本鱼刚走神了，你再说一遍」不是超时提示，是思考正文被剥空之后的兜底常量；周日把它连同两个插件里的同类兜底一起删掉，三处补丁上线。"
+  },
+  {
     "title": "2026-11-14 – 11-20 周记：概览",
     "url": "/inside/blogs/blog/weekly/weekly-2026-11-20-overview.html",
     "date": "2026-11-20",

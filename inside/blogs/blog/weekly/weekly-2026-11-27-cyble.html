@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多 Agent 真实多鼠标：把「演示看起来对」拆成验收项 · thefreedomdoor&#39;s blog</title>
+<meta name="description" content="五天一百一十六段会话，把一个「多个 Agent 各用一只真实鼠标」的演示，拆成五张验收卡：三张结清，一张被自己推翻——屏幕上十条漂亮轨迹是脚本画的，不是 Agent 点的。">
+<meta name="theme-color" content="#08090a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="多 Agent 真实多鼠标：把「演示看起来对」拆成验收项 · thefreedomdoor&#39;s blog">
+<meta property="og:description" content="五天一百一十六段会话，把一个「多个 Agent 各用一只真实鼠标」的演示，拆成五张验收卡：三张结清，一张被自己推翻——屏幕上十条漂亮轨迹是脚本画的，不是 Agent 点的。">
+<meta property="og:url" content="https://thefreedomdoor.dpdns.org/inside/blogs/blog/weekly/weekly-2026-11-27-cyble.html">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/print.css" media="print">
+<link rel="stylesheet" href="/assets/css/prose.css">
+
+</head>
+<body class="">
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="/">thefreedomdoor<span class="brand-dot">.</span></a>
+    <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></div>
+
+<main class="article-page">
+  <div class="article-shell">
+    <article class="article">
+      <header class="article-head">
+        <p class="kicker">NOTE · 2026</p>
+        <h1>多 Agent 真实多鼠标：把「演示看起来对」拆成验收项</h1>
+        <div class="article-meta">
+          <time datetime="2026-11-27">2026-11-27</time>
+          <span class="dot"></span>
+          <span>1427 字 · 4 分钟</span>
+          <span class="dot"></span><span>周记 · DSH · 插件 · 多智能体</span>
+        </div>
+        <p class="article-summary">五天一百一十六段会话，把一个「多个 Agent 各用一只真实鼠标」的演示，拆成五张验收卡：三张结清，一张被自己推翻——屏幕上十条漂亮轨迹是脚本画的，不是 Agent 点的。</p>
+      </header>
+      <div class="article-body prose">
+<h2 id="起因" tabindex="-1">起因</h2>
+<p>那个电脑操作插件本来就是给一个 Agent 用的：它看窗口截图、把输入投给这个窗口、自己点自己打字，屏幕上挂一条「正在操作某程序」的横幅，旁边一个「停下」。问题出在它天然只有一个指针——可当主代理把活拆给四五个子代理时，用户看到的还是「一个看不见的手在动」。</p>
+<p>于是有了「多鼠标」这个想法：让每个子 Agent 拥有自己的指针，屏幕上同时有四五只，各自指向自己正在操作的位置，全部是真实输入，不是动画。周一把这条线立成代号 cyble，周三四五几乎全给它，一百一十六段会话里过半是五分钟一单的子任务。</p>
+<h2 id="方案先冻结-再写码" tabindex="-1">方案先冻结，再写码</h2>
+<p>到周三晚上，架构冻结。首版只有四件东西：</p>
+<ul>
+<li><strong>当前任务开关</strong>：多鼠标默认关闭，只有用户要求、或某个 Agent 明确为当前任务启用才显示分身；</li>
+<li><strong>共享全局输入仲裁</strong>：所有正式鼠标、拖动、滚轮、键盘、截图归属，由同一笔逻辑动作的租约保护，首版全局单槽串行——<strong>视觉上可以同时出现多只指针，真实输入绝不跨进程交错</strong>；</li>
+<li><strong>可信原生网关</strong>：Agent 身份从可信路径来，不接受从参数、环境变量或「这个窗口是哪个 Agent 开的」猜；</li>
+<li><strong>真实动作事件驱动的指针</strong>：指针位置由真实的 Win32 输入事件驱动，而不是由代码动画驱动。</li>
+</ul>
+<p>一起冻结的还有十四条契约：补间过程中尖端要指向目标；同一窗口不交错、不同窗口可并发；只保留主代理的思考框；左侧审计框按子 Agent 堆叠；分身从真实鼠标位置派生、全程补间、完工后平滑回到真实鼠标位置；横幅只写「正在完成某任务」而不写程序名。还有四条给自己的：主代理只做产品、架构、合并与测试，实现交子代理；优先鼠标、其次键盘、最后命令；视觉可以炫技，但不能拿隔离性换；重要改动必须验证后立刻提交推送。</p>
+<p>写下「明确不做」的一节更花时间：不把代码生成的轨迹当真实操控；不把「两个窗口」自动当成已隔离；不让覆盖层反向路由输入；不用超时机制在输入状态未知时强行释放租约。</p>
+<h2 id="五张验收卡" tabindex="-1">五张验收卡</h2>
+<p>验收卡是按「怎么证明」写的，不是按「做完了什么」写的：</p>
+<ul>
+<li><strong>T1（周二结清）</strong> 多指针直接装进真实的 DSH，不走隔离实例，三只子 Agent 指针实时显示，类型检查加 244 项测试通过。</li>
+<li><strong>T2（结清）</strong> 不同窗口可并行，测到四段重叠、共计 1152 毫秒；同一窗口仍然逐字符交错——这恰好说明瓶颈不在指针，在输入通道。</li>
+<li><strong>T3（结清）</strong> 两个真实子 Agent 在各自独立的浏览器配置里同时开网页，各点八次，十六个点击全部可信，成对到达时间差 0–5 毫秒。这一条是「真并行、无串扰」的硬证据。</li>
+<li><strong>T5（周四结清一半）</strong> 只交付局部的几何与补间代码加实施清单：指针底边加宽四分之一，目标 60 帧，实测 59.992 帧、480 帧、目标写入 59.999 Hz；回归 310 项，308 通过 2 跳过。但「真实多子 Agent 操控」这一项没通过，六步实施计划一步没做。</li>
+<li><strong>T7（周四结清）</strong> 主动去核实「屏幕上那十条指针轨迹到底是真实操控还是代码生成」，答案是后者，并把两份报告和项目记录一起更正。</li>
+</ul>
+<p>T7 是这周最重要的一张卡。周三周四为了把「多指针」演示得足够好看，用了几波待命 Agent：给它们的提示词是「不许操作桌面、不许建子 Agent、只调一次等待」。它们确实没动，于是屏幕上有五只、十只指针在平滑移动——但移动是脚本在动，它们只是恰好挂在那儿。演示看起来完美，验收项是空的。发现之后先改结论，再改记录，然后在方案文档里加了一条：<strong>一个动作从「可信身份」到「应用响应」再到「指针事件」再到「同一条审计记录」，链路必须完整可回放，缺一环就不算通过。</strong></p>
+<h2 id="缺口" tabindex="-1">缺口</h2>
+<p>方案文档自己写了病根：每一路服务各自维护浏览器、驱动、桌面会话和轮次表，单进程内部是先进先出，跨进程没有任何共享——历史实测两个独立服务同时操作同一个记事本窗口，结果是逐字符交错。所以下一步必须先造一个跨进程共享的输入代理，再谈多指针并行。</p>
+<p>周五晚上八点，方案文档还在改，仓库里有九十三个未提交改动，三张离线回归跑绿（指针渲染 15 项、动画 31 项、生命周期 20 项）。开放的问题很具体：真实子 Agent 操控时的每帧像素对不对、操控帧率够不够、六步实施里先做哪一步。</p>
+<h2 id="这周学到的" tabindex="-1">这周学到的</h2>
+<p>演示能骗自己，而验收卡是拿来拆自己的。同一件事上这周犯的错，和两周前那次「把看起来对的当通过」是同一个病：结论下得太早，证据是眼睛而不是链路。</p>
+
+      </div>
+      <footer class="article-foot">
+        <a href="/inside/blogs/blog/weekly/weekly-2026-11-27-others.html"><span class="dir">← 上一篇</span> 杂项：一颗 CPU、一个网关和一堆短会话</a>
+        <a href="/inside/blog.html"><span class="dir">目录</span></a>
+        <a href="/inside/blogs/blog/weekly/weekly-2026-11-27-overview.html"><span class="dir">下一篇 →</span> 2026-11-21 – 11-27 周记：概览</a>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="文章目录">
+  <p class="toc-title">Contents</p>
+  <ul><li class="toc-h2"><a href="#%E8%B5%B7%E5%9B%A0">起因</a></li><li class="toc-h2"><a href="#%E6%96%B9%E6%A1%88%E5%85%88%E5%86%BB%E7%BB%93-%E5%86%8D%E5%86%99%E7%A0%81">方案先冻结，再写码</a></li><li class="toc-h2"><a href="#%E4%BA%94%E5%BC%A0%E9%AA%8C%E6%94%B6%E5%8D%A1">五张验收卡</a></li><li class="toc-h2"><a href="#%E7%BC%BA%E5%8F%A3">缺口</a></li><li class="toc-h2"><a href="#%E8%BF%99%E5%91%A8%E5%AD%A6%E5%88%B0%E7%9A%84">这周学到的</a></li></ul>
+</nav>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>© 2026 thefreedomdoor</span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/toc.js" defer></script>
+</body>
+</html>

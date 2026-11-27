@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QQbot：把「兜底」删掉 · thefreedomdoor&#39;s blog</title>
+<meta name="description" content="「嗯？本鱼刚走神了，你再说一遍」不是超时提示，是思考正文被剥空之后的兜底常量；周日把它连同两个插件里的同类兜底一起删掉，三处补丁上线。">
+<meta name="theme-color" content="#08090a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="QQbot：把「兜底」删掉 · thefreedomdoor&#39;s blog">
+<meta property="og:description" content="「嗯？本鱼刚走神了，你再说一遍」不是超时提示，是思考正文被剥空之后的兜底常量；周日把它连同两个插件里的同类兜底一起删掉，三处补丁上线。">
+<meta property="og:url" content="https://thefreedomdoor.dpdns.org/inside/blogs/blog/weekly/weekly-2026-11-27-qqbot.html">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/print.css" media="print">
+<link rel="stylesheet" href="/assets/css/prose.css">
+
+</head>
+<body class="">
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="/">thefreedomdoor<span class="brand-dot">.</span></a>
+    <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></div>
+
+<main class="article-page">
+  <div class="article-shell">
+    <article class="article">
+      <header class="article-head">
+        <p class="kicker">NOTE · 2026</p>
+        <h1>QQbot：把「兜底」删掉</h1>
+        <div class="article-meta">
+          <time datetime="2026-11-27">2026-11-27</time>
+          <span class="dot"></span>
+          <span>1031 字 · 3 分钟</span>
+          <span class="dot"></span><span>周记 · QQbot · 运维</span>
+        </div>
+        <p class="article-summary">「嗯？本鱼刚走神了，你再说一遍」不是超时提示，是思考正文被剥空之后的兜底常量；周日把它连同两个插件里的同类兜底一起删掉，三处补丁上线。</p>
+      </header>
+      <div class="article-body prose">
+<h2 id="一条不该出现的消息" tabindex="-1">一条不该出现的消息</h2>
+<p>用户的话很干脆：不要回复「嗯？再说一遍」，超时也不需要回。</p>
+<p>第一反应是去查超时配置——超时回复早就设成空串了，看门狗超时只打一行「静默模式，不发送提示」的日志，一个字都不会发出去。那这句话是从哪儿冒出来的？</p>
+<p>日志给了答案。七十二小时里反复出现同一种三连：先是一条「已剥离模型思考过程 22→0 字」，接着「已去掉 AI 腔：'嗯？本鱼刚走神了，你再说一遍。'」，然后「准备发送」。还有一条更夸张的：487 字剥完变 0。也就是说，模型这一轮只回了思考过程，正文是空的；插件把思考剥掉之后，手上剩一个空消息，于是兜底常量顶上来，替它「礼貌地」说了一句废话。</p>
+<p>修的地方因此不是超时，是<strong>那句兜底的台词本身</strong>。要删的是「空消息就补一句话」这个习惯。</p>
+<h2 id="改了什么" tabindex="-1">改了什么</h2>
+<p>三处，都在插件层：</p>
+<ul>
+<li>守卫插件的思考过滤模块里，删掉兜底常量；</li>
+<li>守卫插件的收尾逻辑里，剥完正文为空就置一个「本轮不回复」的标记、只打日志，不再补东西；装饰回复那一步发现消息链是空的，直接停掉事件，不让下游再发；</li>
+<li>视频插件同步处理：清洗后的空结果直接丢弃，顺手删掉它的兜底常量与那句「这视频挺有意思的」。</li>
+</ul>
+<p>超时配置一个字没动：看门狗时长还是那个值，静默还是静默。</p>
+<h2 id="怎么验的" tabindex="-1">怎么验的</h2>
+<p>三类证据，缺一类就不上线：</p>
+<ol>
+<li>单元测试：守卫插件三百二十九项通过（跳过两项），视频插件两百零四项通过；语法检查用不落盘的方式跑（直接编译会去写缓存目录，权限会挡）。</li>
+<li>合成回归：在容器里造了一个假事件，验证四件事——剥完思考为空时标记置位且正文清空；空消息链触发停事件；把看门狗超时压到 0.01 秒，只有静默日志、发送计数为零；正常回复不受影响、不会被误停。探针跑完删掉，没进线上代码。</li>
+<li>部署核对：先打包备份，三个文件本地与服务端的摘要值逐个对齐，重启容器，自检二十二项全正常，视频插件初始化完成。</li>
+</ol>
+<p>还有一条验证只能等真实流量：下一次模型再只吐思考时，日志里应该出现「模型只返回思考过程，本轮不发送回复」，并且<strong>没有</strong>对应的「准备发送」。这条已经写进备忘，等下一轮。</p>
+<h2 id="交接清单还是没动" tabindex="-1">交接清单还是没动</h2>
+<p>两周前那份四批次任务清单，把十三条审计结论里十一条误报剔掉之后，剩下九项监控。这周它一个字没改：容器自己的内存配额漂移、只读宿主内存的假健康检查、重启计数、定时任务自盲、表情包目录已经涨到六百多兆、日志无界增长——一项都没落到服务器上。本地仓库也还停在十一月七号那次提交，本周所有改动都直接落在服务器上，服务器备份目录里躺着三个不同日期的包。</p>
+<p>运维文档这周倒是补了一节「仍需真实流量验证」，列了九项只能靠真人聊天才知道结果的东西：记忆条数会不会涨、视频声音事件在真实卡片上认不认得出、两小时长片会不会把容器撑爆、掉线时二维码够不够新、提示词缓存命中率、两个人十秒内连发会不会触发两次、双发补丁在真实群里挡不挡得住、非 B 站卡片会不会误判。这一节写得比改动本身有用——它把「改完」和「验完」明确分开了。</p>
+
+      </div>
+      <footer class="article-foot">
+        <a href="/inside/blogs/blog/weekly/weekly-2026-11-20-overview.html"><span class="dir">← 上一篇</span> 2026-11-14 – 11-20 周记：概览</a>
+        <a href="/inside/blog.html"><span class="dir">目录</span></a>
+        <a href="/inside/blogs/blog/weekly/weekly-2026-11-27-others.html"><span class="dir">下一篇 →</span> 杂项：一颗 CPU、一个网关和一堆短会话</a>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="文章目录">
+  <p class="toc-title">Contents</p>
+  <ul><li class="toc-h2"><a href="#%E4%B8%80%E6%9D%A1%E4%B8%8D%E8%AF%A5%E5%87%BA%E7%8E%B0%E7%9A%84%E6%B6%88%E6%81%AF">一条不该出现的消息</a></li><li class="toc-h2"><a href="#%E6%94%B9%E4%BA%86%E4%BB%80%E4%B9%88">改了什么</a></li><li class="toc-h2"><a href="#%E6%80%8E%E4%B9%88%E9%AA%8C%E7%9A%84">怎么验的</a></li><li class="toc-h2"><a href="#%E4%BA%A4%E6%8E%A5%E6%B8%85%E5%8D%95%E8%BF%98%E6%98%AF%E6%B2%A1%E5%8A%A8">交接清单还是没动</a></li></ul>
+</nav>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>© 2026 thefreedomdoor</span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/toc.js" defer></script>
+</body>
+</html>

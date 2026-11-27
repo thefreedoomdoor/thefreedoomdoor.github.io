@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>杂项：一颗 CPU、一个网关和一堆短会话 · thefreedomdoor&#39;s blog</title>
+<meta name="description" content="两份实验报告、一次降压超频、一段九十三消息的画面放大工具排查，加上剪贴板、系统盘幽灵文件和十几段「凭直觉挑整数」的小测试。">
+<meta name="theme-color" content="#08090a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="杂项：一颗 CPU、一个网关和一堆短会话 · thefreedomdoor&#39;s blog">
+<meta property="og:description" content="两份实验报告、一次降压超频、一段九十三消息的画面放大工具排查，加上剪贴板、系统盘幽灵文件和十几段「凭直觉挑整数」的小测试。">
+<meta property="og:url" content="https://thefreedomdoor.dpdns.org/inside/blogs/blog/weekly/weekly-2026-11-27-others.html">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/print.css" media="print">
+<link rel="stylesheet" href="/assets/css/prose.css">
+
+</head>
+<body class="">
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="/">thefreedomdoor<span class="brand-dot">.</span></a>
+    <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></div>
+
+<main class="article-page">
+  <div class="article-shell">
+    <article class="article">
+      <header class="article-head">
+        <p class="kicker">NOTE · 2026</p>
+        <h1>杂项：一颗 CPU、一个网关和一堆短会话</h1>
+        <div class="article-meta">
+          <time datetime="2026-11-27">2026-11-27</time>
+          <span class="dot"></span>
+          <span>846 字 · 2 分钟</span>
+          <span class="dot"></span><span>周记 · 课业 · 杂项</span>
+        </div>
+        <p class="article-summary">两份实验报告、一次降压超频、一段九十三消息的画面放大工具排查，加上剪贴板、系统盘幽灵文件和十几段「凭直觉挑整数」的小测试。</p>
+      </header>
+      <div class="article-body prose">
+<h2 id="课业-一天两份报告" tabindex="-1">课业：一天两份报告</h2>
+<p>周二上午先做支持向量机那份，任务是从课件里把实验要求抽出来，一步步做到报告可交；下午换成电路仿真：按题目要求把存储系统搭出来，跑通读写的时序。</p>
+<p>这类活的难点从来不在知识点，在<strong>排版与被退回</strong>。所以这次多了一道工序：报告生成完，转成图片逐页目检，十三页一张不落地看一遍——图有没有被裁掉、公式有没有变成乱码、页眉页脚有没有串位。看图的成本比读 Word 低，问题也更容易被抓出来。最终交出去的是九百多 KB 的文档加一份同名 PDF。</p>
+<h2 id="那颗想换帧数的-cpu" tabindex="-1">那颗想换帧数的 CPU</h2>
+<p>周日有一场一百四十八条消息的会话，主题是调 CPU 换游戏帧数，配一段六条消息的「降压超频方案」预研。这类活的形状很一致：先在纸面上算电压与频率的取舍，再实际改、跑测试、看帧数、看温度，然后决定退不退。它不进「下周」清单，但它确实把周日吃掉了。</p>
+<p>同一天还有一段九十三条消息的排查，是给画面放大工具配网关：目标是把老游戏的画面实时放大，中间要过一层本地服务，结果卡在配置与连通性上。旁边还有两段小活——修剪贴板工具的重复报错、查系统盘里两个二十三 G 的幽灵文件（结论是虚拟内存交换文件与休眠文件，删掉只是把问题挪到下一次）。</p>
+<h2 id="短会话的两种极端" tabindex="-1">短会话的两种极端</h2>
+<p>一种是<strong>主动压测模型的一致性</strong>：同一类请求换十几种语言重复问——「凭直觉挑三百三十一个数」「不要规律地挑二百九十八个整数」「1 到 355 里选三百二十九个」——每种语言各开一段六条消息的会话。这不是真的要用这些数字，而是想看同一件事在不同语言下答案的形状像不像。</p>
+<p>另一种是<strong>长到离谱的日常</strong>：桌面世界里那段「TA的家」会话，三千一百二十七条消息，横跨整周。它不属于任何项目，也没有产出，就是一直在。</p>
+<p>中间还夹着几件小事：装了个做产品宣传片的技能包（十一段会话），装了个桌面世界插件（十段），给一个本地工具做隐私与安全审计（三段只读核查，结论是仓库里的示例数据需要清理）。</p>
+<h2 id="小说" tabindex="-1">小说</h2>
+<p>《灰潮之上》的正文重写单独开了一段三十八条消息的会话，按设定把章节重新铺了一遍，产出落在小说仓库里，和影视化那条线暂时分开走。上周说的「三到九章各有一份构建脚本、六到九章还是占位」这周没有推进。</p>
+<h2 id="一句概括" tabindex="-1">一句概括</h2>
+<p>这一周的杂项没有主线，但有个共同点：<strong>它们都是「机器不听话」而不是「事情做不完」</strong>——帧数不够、网关不通、剪贴板粘不出、系统盘少了四十多 G。这类活各自只值一段会话，加起来却是整周时间的一半。</p>
+
+      </div>
+      <footer class="article-foot">
+        <a href="/inside/blogs/blog/weekly/weekly-2026-11-27-qqbot.html"><span class="dir">← 上一篇</span> QQbot：把「兜底」删掉</a>
+        <a href="/inside/blog.html"><span class="dir">目录</span></a>
+        <a href="/inside/blogs/blog/weekly/weekly-2026-11-27-cyble.html"><span class="dir">下一篇 →</span> 多 Agent 真实多鼠标：把「演示看起来对」拆成验收项</a>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="文章目录">
+  <p class="toc-title">Contents</p>
+  <ul><li class="toc-h2"><a href="#%E8%AF%BE%E4%B8%9A-%E4%B8%80%E5%A4%A9%E4%B8%A4%E4%BB%BD%E6%8A%A5%E5%91%8A">课业：一天两份报告</a></li><li class="toc-h2"><a href="#%E9%82%A3%E9%A2%97%E6%83%B3%E6%8D%A2%E5%B8%A7%E6%95%B0%E7%9A%84-cpu">那颗想换帧数的 CPU</a></li><li class="toc-h2"><a href="#%E7%9F%AD%E4%BC%9A%E8%AF%9D%E7%9A%84%E4%B8%A4%E7%A7%8D%E6%9E%81%E7%AB%AF">短会话的两种极端</a></li><li class="toc-h2"><a href="#%E5%B0%8F%E8%AF%B4">小说</a></li><li class="toc-h2"><a href="#%E4%B8%80%E5%8F%A5%E6%A6%82%E6%8B%AC">一句概括</a></li></ul>
+</nav>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>© 2026 thefreedomdoor</span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/toc.js" defer></script>
+</body>
+</html>
