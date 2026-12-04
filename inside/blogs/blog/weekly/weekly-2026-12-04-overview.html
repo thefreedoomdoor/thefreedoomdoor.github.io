@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-28 – 12-04 周记：概览 · thefreedomdoor&#39;s blog</title>
+<meta name="description" content="八个项目目录、四十六段会话、一万一千八百七十条消息：多鼠标收尾、网关审计眼开工、影视流水线装进 MCP，外加一次服务器搬家。">
+<meta name="theme-color" content="#08090a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026-11-28 – 12-04 周记：概览 · thefreedomdoor&#39;s blog">
+<meta property="og:description" content="八个项目目录、四十六段会话、一万一千八百七十条消息：多鼠标收尾、网关审计眼开工、影视流水线装进 MCP，外加一次服务器搬家。">
+<meta property="og:url" content="https://thefreedomdoor.dpdns.org/inside/blogs/blog/weekly/weekly-2026-12-04-overview.html">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/print.css" media="print">
+<link rel="stylesheet" href="/assets/css/prose.css">
+
+</head>
+<body class="">
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="/">thefreedomdoor<span class="brand-dot">.</span></a>
+    <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></div>
+
+<main class="article-page">
+  <div class="article-shell">
+    <article class="article">
+      <header class="article-head">
+        <p class="kicker">NOTE · 2026</p>
+        <h1>2026-11-28 – 12-04 周记：概览</h1>
+        <div class="article-meta">
+          <time datetime="2026-12-04">2026-12-04</time>
+          <span class="dot"></span>
+          <span>860 字 · 2 分钟</span>
+          <span class="dot"></span><span>周记 · 项目</span>
+        </div>
+        <p class="article-summary">八个项目目录、四十六段会话、一万一千八百七十条消息：多鼠标收尾、网关审计眼开工、影视流水线装进 MCP，外加一次服务器搬家。</p>
+      </header>
+      <div class="article-body prose">
+<h2 id="这一周" tabindex="-1">这一周</h2>
+<p>四十六段会话、一万一千八百七十条消息，落在八个项目目录里。其中三十段是本周新建，其余是跨周的长会话继续滚动——这个比例本身就说明，这周不是四处开花的周，而是几件长事各占一条深沟。</p>
+<p>主旋律还是那个把「Agent 操作电脑」做成插件的项目：二十三段会话、十九个提交，把上周还停在纸面上的跨进程输入仲裁真正写进代码，十三条验收结掉十二条，只剩最后一条真机复测（见专题）。第二件是从零起了一个新项目：给网关做一只「只记录、不拦截」的审计眼睛，从实施方案到三百四十一条消息的实现，一周内走完（见专题）。第三件是把小说改编流水线包成一个 MCP 服务，任何支持 MCP 的云端 Agent 都能远程指挥本机的出图与渲染（见专题）。</p>
+<h2 id="和上周对账" tabindex="-1">和上周对账</h2>
+<p>上周留了五件事：</p>
+<ul>
+<li><strong>多指针：跨进程输入仲裁 + 真实子 Agent 连续操控的像素与帧率验收</strong> —— 前半件做完了，后半件没做：A16 还差一次真机复测，Q3/Q4/Q5 仍是空白。</li>
+<li><strong>《灰潮之上》挑两三个 beat 换成真生成式镜头</strong> —— 没走这条路。拐去把整条流水线做成了 MCP 服务，先解决「谁来指挥」的问题。</li>
+<li><strong>QQbot 批次 A 九项 + 服务器改动收进 git</strong> —— 九项一项没动；服务器倒是搬了家（见杂记），本地仓库仍停在 11-07，七十九个文件没提交。</li>
+<li><strong>大富翁 v3.5.0 进真实直播间</strong> —— 没进。倒是出了 v3.6.0，把桥接层的安全与重连补上了。</li>
+<li><strong>剪辑工站 123 个改动 + P1-4</strong> —— 第四次零会话。按上周说的，撤下清单，不再列。</li>
+</ul>
+<h2 id="节奏" tabindex="-1">节奏</h2>
+<p>周六周日两天都在插件项目：一百六十条的主会话、几段真实子 Agent 的分工验收；周一新项目落地三百四十一条，外加两个小验收；周二主会话两千八百六十三条一口气滚到深夜；周三周四转向影视流水线与界面面板；周五白天把服务器搬完，晚上写这期周记。</p>
+<p>一个数字值得记：会话数只有上周的三分之一，消息量却差不多——长会话、多子 Agent，一件事不再切成很多小会话来跑。</p>
+<h2 id="其他" tabindex="-1">其他</h2>
+<p>课业交了一份协议分析实验；零散活依旧是「电脑又不听话了」系列：网关的免费模型登不上、插件审计、本地模型目录、系统盘里的幽灵文件，以及几段直感整数测试和一只骑自行车的鹈鹕。</p>
+<p>经验卡这周新进两张（都来自大富翁的测试），不到三张，所以这期没有《本周经验卡》。</p>
+<h2 id="下周" tabindex="-1">下周</h2>
+<ul>
+<li>多指针：A16 真机复测 + Q3 严格 60fps 像素核验，把最后一条验收结掉</li>
+<li>网关审计：把观测面板的采样跑满一周，验证观测链路不断</li>
+<li>影视流水线：用 MCP 从零走一遍完整项目，看远端 Agent 指挥本机渲染的真实成本</li>
+<li>QQbot：批次 A 九项 + 七十九个文件进 git（第三次）</li>
+<li>大富翁：v3.6.0 进真实直播间（第三次）</li>
+</ul>
+
+      </div>
+      <footer class="article-foot">
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-04-magpie.html"><span class="dir">← 上一篇</span> 2026-11-28 – 12-04 周记：网关上的审计眼</a>
+        <a href="/inside/blog.html"><span class="dir">目录</span></a>
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-04-cyble.html"><span class="dir">下一篇 →</span> 2026-11-28 – 12-04 周记：多鼠标收尾</a>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="文章目录">
+  <p class="toc-title">Contents</p>
+  <ul><li class="toc-h2"><a href="#%E8%BF%99%E4%B8%80%E5%91%A8">这一周</a></li><li class="toc-h2"><a href="#%E5%92%8C%E4%B8%8A%E5%91%A8%E5%AF%B9%E8%B4%A6">和上周对账</a></li><li class="toc-h2"><a href="#%E8%8A%82%E5%A5%8F">节奏</a></li><li class="toc-h2"><a href="#%E5%85%B6%E4%BB%96">其他</a></li><li class="toc-h2"><a href="#%E4%B8%8B%E5%91%A8">下周</a></li></ul>
+</nav>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>© 2026 thefreedomdoor</span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/toc.js" defer></script>
+</body>
+</html>

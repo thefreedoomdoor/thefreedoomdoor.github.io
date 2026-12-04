@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-28 – 12-04 周记：把片场装进 MCP · thefreedomdoor&#39;s blog</title>
+<meta name="description" content="八百七十二条消息重读整条流水线，然后把它包成一个九工具的 MCP 服务：云端 Agent 一句话，本机出图、出片、等人审。">
+<meta name="theme-color" content="#08090a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026-11-28 – 12-04 周记：把片场装进 MCP · thefreedomdoor&#39;s blog">
+<meta property="og:description" content="八百七十二条消息重读整条流水线，然后把它包成一个九工具的 MCP 服务：云端 Agent 一句话，本机出图、出片、等人审。">
+<meta property="og:url" content="https://thefreedomdoor.dpdns.org/inside/blogs/blog/weekly/weekly-2026-12-04-minimaxh3.html">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/print.css" media="print">
+<link rel="stylesheet" href="/assets/css/prose.css">
+
+</head>
+<body class="">
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="/">thefreedomdoor<span class="brand-dot">.</span></a>
+    <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></div>
+
+<main class="article-page">
+  <div class="article-shell">
+    <article class="article">
+      <header class="article-head">
+        <p class="kicker">NOTE · 2026</p>
+        <h1>2026-11-28 – 12-04 周记：把片场装进 MCP</h1>
+        <div class="article-meta">
+          <time datetime="2026-12-04">2026-12-04</time>
+          <span class="dot"></span>
+          <span>723 字 · 2 分钟</span>
+          <span class="dot"></span><span>周记 · 影视流水线</span>
+        </div>
+        <p class="article-summary">八百七十二条消息重读整条流水线，然后把它包成一个九工具的 MCP 服务：云端 Agent 一句话，本机出图、出片、等人审。</p>
+      </header>
+      <div class="article-body prose">
+<h2 id="先重读-再封装" tabindex="-1">先重读，再封装</h2>
+<p>这周影视流水线的主会话有八百七十二条消息，开头只有一句要求：读工作目录里的所有文件，弄懂文生图与图生视频两套工作流，把它优化到「一篇小说进去、影视级效果出来」。</p>
+<p>这一遍重读没有直接去调参数，而是把整条链路拆成了阶段：小说切片读取 → 分镜与提示词校验入库 → 三维预演 → 关键帧与修脸 → 低分辨率初稿 → 人审打回 → 高精度生成 → 自动剪辑。每个阶段的输入输出、失败重试、显存回收都单独列了出来。</p>
+<h2 id="九件工具" tabindex="-1">九件工具</h2>
+<p>封装的结果是一个单文件的本地 MCP 服务，对外九个工具：初始化项目并按段落切分小说、按序号读片段、取剧本规范、提交剧本、跑某个阶段、取审阅包、提交审阅结论、查任务进度、释放显存。传输走标准输入输出，任何支持 MCP 的云端 Agent 都能接进来。</p>
+<p>两个工程决定值得记：</p>
+<ul>
+<li><strong>异步任务编号</strong>。MCP 调用有六十秒超时，而一次出图、一段视频动辄十几分钟。所以所有重活都立即返回任务编号，进度与日志另查，超时不再是失败。</li>
+<li><strong>跨阶段资源守卫</strong>。出图、修脸、视频三段抢的是同一块八 GB 显存，服务里统一负责在阶段间卸载模型、回收内存，避免第三段开始时前两段还占着显存。</li>
+</ul>
+<h2 id="一次真跑" tabindex="-1">一次真跑</h2>
+<p>封装完当天就跑了全链路冒烟：从示例小说初始化项目，切片段、生成剧本、通过校验、跑关键帧，生成首尾两张图；再跑一段视频、拼出初稿审阅包。产物落在项目目录里：两张关键帧、一段两百 KB 的分段视频、一份一百三十二 KB 的初稿审阅片、审阅索引与清单。整条链路没有人工干预，只有最后的「人审」是设计里就该停下来的地方。</p>
+<p>随后又给这条流水线做了一个可视化面板（六十五条消息）和一轮界面评审（十条）：把九件工具的状态、每个镜头的产物、任务日志摊在一页上，不用记命令也能看出卡在哪。</p>
+<h2 id="为什么值得" tabindex="-1">为什么值得</h2>
+<p>以前这条流水线只有本机的脚本能驱动：人坐在电脑前，一条条命令敲。现在它成了一个服务，云端 Agent 可以远程指挥——模型在云上，渲染在本机，中间只隔一层协议。</p>
+<p>这一步的意义不在省事，而在<strong>把「片场」和「导演」分开</strong>：导演可以是任何一个会说话的 Agent，片场还是这台有显卡的机器。</p>
+
+      </div>
+      <footer class="article-foot">
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-04-cyble.html"><span class="dir">← 上一篇</span> 2026-11-28 – 12-04 周记：多鼠标收尾</a>
+        <a href="/inside/blog.html"><span class="dir">目录</span></a>
+        <span></span>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="文章目录">
+  <p class="toc-title">Contents</p>
+  <ul><li class="toc-h2"><a href="#%E5%85%88%E9%87%8D%E8%AF%BB-%E5%86%8D%E5%B0%81%E8%A3%85">先重读，再封装</a></li><li class="toc-h2"><a href="#%E4%B9%9D%E4%BB%B6%E5%B7%A5%E5%85%B7">九件工具</a></li><li class="toc-h2"><a href="#%E4%B8%80%E6%AC%A1%E7%9C%9F%E8%B7%91">一次真跑</a></li><li class="toc-h2"><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%80%BC%E5%BE%97">为什么值得</a></li></ul>
+</nav>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>© 2026 thefreedomdoor</span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/toc.js" defer></script>
+</body>
+</html>

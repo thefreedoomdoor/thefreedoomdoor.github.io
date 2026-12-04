@@ -1,5 +1,75 @@
 [
   {
+    "title": "2026-11-28 – 12-04 周记：把片场装进 MCP",
+    "url": "/inside/blogs/blog/weekly/weekly-2026-12-04-minimaxh3.html",
+    "date": "2026-12-04",
+    "tags": [
+      "周记",
+      "影视流水线"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "八百七十二条消息重读整条流水线，然后把它包成一个九工具的 MCP 服务：云端 Agent 一句话，本机出图、出片、等人审。"
+  },
+  {
+    "title": "2026-11-28 – 12-04 周记：多鼠标收尾",
+    "url": "/inside/blogs/blog/weekly/weekly-2026-12-04-cyble.html",
+    "date": "2026-12-04",
+    "tags": [
+      "周记",
+      "多指针"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "十九个提交、八百八十六项测试：跨进程输入仲裁从方案写进代码，十三条验收结掉十二条，只剩一次真机复测。"
+  },
+  {
+    "title": "2026-11-28 – 12-04 周记：概览",
+    "url": "/inside/blogs/blog/weekly/weekly-2026-12-04-overview.html",
+    "date": "2026-12-04",
+    "tags": [
+      "周记",
+      "项目"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "八个项目目录、四十六段会话、一万一千八百七十条消息：多鼠标收尾、网关审计眼开工、影视流水线装进 MCP，外加一次服务器搬家。"
+  },
+  {
+    "title": "2026-11-28 – 12-04 周记：网关上的审计眼",
+    "url": "/inside/blogs/blog/weekly/weekly-2026-12-04-magpie.html",
+    "date": "2026-12-04",
+    "tags": [
+      "周记",
+      "网关"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "一个新项目从实施方案走到三百四十一条消息的实现：只记录、不拦截，三个插件入口各管一段，硬把一条观测链拼了出来。"
+  },
+  {
+    "title": "2026-11-28 – 12-04 周记：杂记：搬家、加固与鹈鹕",
+    "url": "/inside/blogs/blog/weekly/weekly-2026-12-04-others.html",
+    "date": "2026-12-04",
+    "tags": [
+      "周记",
+      "杂记"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "服务器搬了一次家，棋盘发了一个加固版，课业交了一份协议分析，剩下的是电脑不听话的日常。"
+  },
+  {
     "title": "《灰潮之上》：一百二十个固定五秒",
     "url": "/inside/blogs/blog/weekly/weekly-2026-11-27-animatic.html",
     "date": "2026-11-27",

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-28 – 12-04 周记：多鼠标收尾 · thefreedomdoor&#39;s blog</title>
+<meta name="description" content="十九个提交、八百八十六项测试：跨进程输入仲裁从方案写进代码，十三条验收结掉十二条，只剩一次真机复测。">
+<meta name="theme-color" content="#08090a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026-11-28 – 12-04 周记：多鼠标收尾 · thefreedomdoor&#39;s blog">
+<meta property="og:description" content="十九个提交、八百八十六项测试：跨进程输入仲裁从方案写进代码，十三条验收结掉十二条，只剩一次真机复测。">
+<meta property="og:url" content="https://thefreedomdoor.dpdns.org/inside/blogs/blog/weekly/weekly-2026-12-04-cyble.html">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/print.css" media="print">
+<link rel="stylesheet" href="/assets/css/prose.css">
+
+</head>
+<body class="">
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="/">thefreedomdoor<span class="brand-dot">.</span></a>
+    <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></div>
+
+<main class="article-page">
+  <div class="article-shell">
+    <article class="article">
+      <header class="article-head">
+        <p class="kicker">NOTE · 2026</p>
+        <h1>2026-11-28 – 12-04 周记：多鼠标收尾</h1>
+        <div class="article-meta">
+          <time datetime="2026-12-04">2026-12-04</time>
+          <span class="dot"></span>
+          <span>934 字 · 2 分钟</span>
+          <span class="dot"></span><span>周记 · 多指针</span>
+        </div>
+        <p class="article-summary">十九个提交、八百八十六项测试：跨进程输入仲裁从方案写进代码，十三条验收结掉十二条，只剩一次真机复测。</p>
+      </header>
+      <div class="article-body prose">
+<h2 id="从演示到契约" tabindex="-1">从演示到契约</h2>
+<p>上周这事的结论有点难堪：屏幕上十条漂亮的指针轨迹，是脚本生成的，不是 Agent 点的。项目卡里的验收被自己推翻，两份报告也改了。</p>
+<p>这周的第一件事，是把「看起来对」换成「整条链路可回放」：可信 Agent 身份 → 原生工具调用 → 仲裁器发放输入租约 → 真实系统输入 → 应用响应与截图 → 同一请求编号下的动作审计与指针事件，六段都要对得上，才算一次验收。</p>
+<h2 id="这周补上的四块" tabindex="-1">这周补上的四块</h2>
+<p><strong>第一块，可信网关。</strong> 提交里先是「信任的多 Agent 鼠标运行时」，再是「根会话上线后再绑定被委托的身份」——身份不再靠参数、环境变量或活动归属去猜，而是从调用链上带下来。</p>
+<p><strong>第二块，同窗原子串行。</strong> 两个真实的直接子 Agent 对同一个记事本窗口各做四十笔输入，每笔三百个字符。采样器在十八分钟里记了八百一十九个采样点：十八点零四分五十一秒到十八点零五分四十秒之间，A 的增量二千四百、B 的增量一千二百同时推进，证明两笔输入真的重叠；最终正文二万七千零三十个字符（三十个标记 + 九十笔 × 三百），分段校验全是三百的整数倍。结论是：不同窗口可以真并行，同一窗口整笔原子串行，字符级交错被消掉了。</p>
+<p><strong>第三块，陈旧租约接管与后台输入。</strong> 持有者进程死掉后，仲裁器会自动接管它留下的陈旧租约；往一个没有焦点的后台窗口打字时，改成在目标线程里找可接收字符的控件（顶层是编辑框就用它，否则枚举可见子控件取第一个），找不到就明确报「窗口在后台没有可接收字符的控件」，不再假报已输入，也不抢前台。</p>
+<p><strong>第四块，网页指针的尺寸证据。</strong> A16 原来卡在一个占位实现上：量到了视口，却无条件拒绝承认「这就是原生内容区那一块表面」，于是网页点击有审计、没有坐标。现在把设备像素比纳入隔离环境读数（校验有限、拒绝非正数与过大值），视口证据终于能透出来。</p>
+<h2 id="自己拆自己的台" tabindex="-1">自己拆自己的台</h2>
+<p>这周还有一条线值得记：项目主动做了一次自审，问「十条指针轨迹到底是代码生成还是真实子 Agent 操作」，结论是后者没通过，于是把验收账、报告和项目记录一起更正。同一天还补了真实移动的采样：三千一百二十二个采样点里，活动窗口占四百四十七个，主思考框与子 Agent 审计框各四百五十一个，主审计框四百二十乘三百四十一次都没出现，伴随行最多一行。</p>
+<p>验收账现在停在：十三条里十二条完成，八百八十六项测试八百八十四通过、两项跳过，类型检查零错误。</p>
+<h2 id="还剩什么" tabindex="-1">还剩什么</h2>
+<p>只剩一件事没结：A16 的真机复测。再往后是 Q3 的严格 60fps 像素核验、Q4 的十个真实子 Agent、Q5 的网页物理指针——Q5 与 A16 其实是同一件事。</p>
+<p>这周的教训不在技术，而在验收口径：<strong>演示可以造，验收不能。</strong> 一条轨迹是不是 Agent 点的，要看它有没有走过那条六段链路，而不是看它好不好看。</p>
+
+      </div>
+      <footer class="article-foot">
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-04-overview.html"><span class="dir">← 上一篇</span> 2026-11-28 – 12-04 周记：概览</a>
+        <a href="/inside/blog.html"><span class="dir">目录</span></a>
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-04-minimaxh3.html"><span class="dir">下一篇 →</span> 2026-11-28 – 12-04 周记：把片场装进 MCP</a>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="文章目录">
+  <p class="toc-title">Contents</p>
+  <ul><li class="toc-h2"><a href="#%E4%BB%8E%E6%BC%94%E7%A4%BA%E5%88%B0%E5%A5%91%E7%BA%A6">从演示到契约</a></li><li class="toc-h2"><a href="#%E8%BF%99%E5%91%A8%E8%A1%A5%E4%B8%8A%E7%9A%84%E5%9B%9B%E5%9D%97">这周补上的四块</a></li><li class="toc-h2"><a href="#%E8%87%AA%E5%B7%B1%E6%8B%86%E8%87%AA%E5%B7%B1%E7%9A%84%E5%8F%B0">自己拆自己的台</a></li><li class="toc-h2"><a href="#%E8%BF%98%E5%89%A9%E4%BB%80%E4%B9%88">还剩什么</a></li></ul>
+</nav>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>© 2026 thefreedomdoor</span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/toc.js" defer></script>
+</body>
+</html>

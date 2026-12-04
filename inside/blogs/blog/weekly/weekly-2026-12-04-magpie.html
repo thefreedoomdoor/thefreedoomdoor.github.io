@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-28 – 12-04 周记：网关上的审计眼 · thefreedomdoor&#39;s blog</title>
+<meta name="description" content="一个新项目从实施方案走到三百四十一条消息的实现：只记录、不拦截，三个插件入口各管一段，硬把一条观测链拼了出来。">
+<meta name="theme-color" content="#08090a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026-11-28 – 12-04 周记：网关上的审计眼 · thefreedomdoor&#39;s blog">
+<meta property="og:description" content="一个新项目从实施方案走到三百四十一条消息的实现：只记录、不拦截，三个插件入口各管一段，硬把一条观测链拼了出来。">
+<meta property="og:url" content="https://thefreedomdoor.dpdns.org/inside/blogs/blog/weekly/weekly-2026-12-04-magpie.html">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/print.css" media="print">
+<link rel="stylesheet" href="/assets/css/prose.css">
+
+</head>
+<body class="">
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="/">thefreedomdoor<span class="brand-dot">.</span></a>
+    <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></div>
+
+<main class="article-page">
+  <div class="article-shell">
+    <article class="article">
+      <header class="article-head">
+        <p class="kicker">NOTE · 2026</p>
+        <h1>2026-11-28 – 12-04 周记：网关上的审计眼</h1>
+        <div class="article-meta">
+          <time datetime="2026-12-04">2026-12-04</time>
+          <span class="dot"></span>
+          <span>798 字 · 2 分钟</span>
+          <span class="dot"></span><span>周记 · 网关</span>
+        </div>
+        <p class="article-summary">一个新项目从实施方案走到三百四十一条消息的实现：只记录、不拦截，三个插件入口各管一段，硬把一条观测链拼了出来。</p>
+      </header>
+      <div class="article-body prose">
+<h2 id="为什么只记录" tabindex="-1">为什么只记录</h2>
+<p>新项目叫 magpie-guard，给本地模型网关装一只审计眼：确定性规则检查危险命令与敏感内容，异步请本地的小模型做二审，同时对照同一个模型挂在多个上游时的输入膨胀、缓存命中与成本回报。</p>
+<p>关键约束是「只记录」：所有判定路径都不拦截，工具调用与内容照常放行；二审可以等待、可以跳过、可以失败。理由是，先要有一周的观测数据，才有资格谈拦不拦；一上来就拦，误报会直接打断正常使用。</p>
+<h2 id="三个入口-三种残缺" tabindex="-1">三个入口，三种残缺</h2>
+<p>真正花时间的不是规则，是插件体系给的三个入口各自缺一块：</p>
+<ul>
+<li><strong>中间件</strong>能拿到流式事件与当前 provider，是唯一能看清「模型在流什么」的地方，但运行在沙箱里，只有控制台，没有文件、网络和定时器；</li>
+<li><strong>钩子</strong>有完整的 Node 运行时，能读写文件、能调本机的二审服务，却收不到事件流，也拿不到 provider；</li>
+<li><strong>页面</strong>只能通过桥读写插件参数，只能加载同目录文件，别的什么都做不了。</li>
+</ul>
+<p>于是架构被逼成一条折线：中间件在事件流里做只读判定与候选日志，用控制台输出把线索写进网关日志；钩子按增量收割日志、落样本、异步二审、再生成页面用的数据文件；页面只负责把这份数据渲染成只读面板。一个本来想做成「实时流处理」的东西，最后靠「日志当总线」跑通了——不是最优雅，但是三个入口里唯一能走通的路。</p>
+<h2 id="面板与边界" tabindex="-1">面板与边界</h2>
+<p>面板按网关内置的脱敏页面一比一复刻布局：顶部是概览卡（命中总次数、涉及请求数、危险命令数、内容过滤数、对照样本数），下面是两块卡外列表，再下面是设置。数据按「智能体 → 网关 → 上游 → 模型」排列，一眼能看出哪条链路在膨胀。</p>
+<p>边界写成了六条项目规则：仅本机自用、不发布、不改英文说明；默认档恒为只观测，验收临时改拦截后必须用完整默认配置写回；观测通道固定在网关日志的专用前缀行；中间件不得引用 Node 内置模块；装删改插件后要刷新网关窗口；页面数据文件是产物，不手改。</p>
+<h2 id="一周的产出" tabindex="-1">一周的产出</h2>
+<p>从 11-28 的实施方案（二十八点七 KB）到 12-01 的详细计划（三十五 KB）、说明（二十六点九 KB）、两轮外部审查与修复报告（十八点四 KB + 七点五 KB），中间是一段三百四十一条消息的实现会话，以及两百多 KB 的前端与插件代码。审查里挑出来的问题都归到了「修复报告」里，剩下没修的写进项目卡。</p>
+<p>这只眼睛现在还是闭着的——它只记录。等一周的数据攒够，才知道该睁多大。</p>
+
+      </div>
+      <footer class="article-foot">
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-04-others.html"><span class="dir">← 上一篇</span> 2026-11-28 – 12-04 周记：杂记：搬家、加固与鹈鹕</a>
+        <a href="/inside/blog.html"><span class="dir">目录</span></a>
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-04-overview.html"><span class="dir">下一篇 →</span> 2026-11-28 – 12-04 周记：概览</a>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="文章目录">
+  <p class="toc-title">Contents</p>
+  <ul><li class="toc-h2"><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%8F%AA%E8%AE%B0%E5%BD%95">为什么只记录</a></li><li class="toc-h2"><a href="#%E4%B8%89%E4%B8%AA%E5%85%A5%E5%8F%A3-%E4%B8%89%E7%A7%8D%E6%AE%8B%E7%BC%BA">三个入口，三种残缺</a></li><li class="toc-h2"><a href="#%E9%9D%A2%E6%9D%BF%E4%B8%8E%E8%BE%B9%E7%95%8C">面板与边界</a></li><li class="toc-h2"><a href="#%E4%B8%80%E5%91%A8%E7%9A%84%E4%BA%A7%E5%87%BA">一周的产出</a></li></ul>
+</nav>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>© 2026 thefreedomdoor</span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/toc.js" defer></script>
+</body>
+</html>
