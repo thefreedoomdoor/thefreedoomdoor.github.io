@@ -1,5 +1,75 @@
 [
   {
+    "title": "2026-12-05 – 12-11 周记：电脑操作插件：从「够得着」到「点得准」",
+    "url": "/inside/blogs/blog/weekly/weekly-2026-12-11-evolution-computer-use.html",
+    "date": "2026-12-11",
+    "tags": [
+      "周记",
+      "电脑操作"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "二十一个提交、二百四十一项测试门禁：UI Automation 并进主线，缩放、截图与断线重连一起补齐，「关窗算不算完成」在真机上一条条验收。"
+  },
+  {
+    "title": "2026-12-05 – 12-11 周记：概览",
+    "url": "/inside/blogs/blog/weekly/weekly-2026-12-11-overview.html",
+    "date": "2026-12-11",
+    "tags": [
+      "周记",
+      "项目"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "三十五段会话、五千六百九十五条消息：插件把 UI Automation 吞进主线，Kaggle 从 0.438 爬到 0.578，QQbot 给自己装了一只盯 SSH 的眼睛。"
+  },
+  {
+    "title": "2026-12-05 – 12-11 周记：课业、报告与一只被去重的贪吃蛇",
+    "url": "/inside/blogs/blog/weekly/weekly-2026-12-11-coursework.html",
+    "date": "2026-12-11",
+    "tags": [
+      "周记",
+      "课业"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "五个实验报告、一份断电制度分析、一个功能不变但必须看起来不同的贪吃蛇，和一本重新打包的作品集。"
+  },
+  {
+    "title": "2026-12-05 – 12-11 周记：Kaggle：从 0.438 到 0.578",
+    "url": "/inside/blogs/blog/weekly/weekly-2026-12-11-kaggle.html",
+    "date": "2026-12-11",
+    "tags": [
+      "周记",
+      "Kaggle"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "两次提交的预算、八模型四架构的嵌套五折，和一条 636MB 上传三小时的窄带——分数是离线评测一分一分抠出来的。"
+  },
+  {
+    "title": "2026-12-05 – 12-11 周记：QQbot：给巡检装一只盯 SSH 的眼睛",
+    "url": "/inside/blogs/blog/weekly/weekly-2026-12-11-qqbot.html",
+    "date": "2026-12-11",
+    "tags": [
+      "周记",
+      "QQbot"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "一次持续数小时的 SSH 全断，换来第 21 个巡检项、四道回滚保护与一条「证据不足就不报警」的新规矩。"
+  },
+  {
     "title": "2026-11-28 – 12-04 周记：把片场装进 MCP",
     "url": "/inside/blogs/blog/weekly/weekly-2026-12-04-minimaxh3.html",
     "date": "2026-12-04",

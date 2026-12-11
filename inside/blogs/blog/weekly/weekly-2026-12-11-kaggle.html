@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-05 – 12-11 周记：Kaggle：从 0.438 到 0.578 · thefreedomdoor&#39;s blog</title>
+<meta name="description" content="两次提交的预算、八模型四架构的嵌套五折，和一条 636MB 上传三小时的窄带——分数是离线评测一分一分抠出来的。">
+<meta name="theme-color" content="#08090a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026-12-05 – 12-11 周记：Kaggle：从 0.438 到 0.578 · thefreedomdoor&#39;s blog">
+<meta property="og:description" content="两次提交的预算、八模型四架构的嵌套五折，和一条 636MB 上传三小时的窄带——分数是离线评测一分一分抠出来的。">
+<meta property="og:url" content="https://thefreedomdoor.dpdns.org/inside/blogs/blog/weekly/weekly-2026-12-11-kaggle.html">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/print.css" media="print">
+<link rel="stylesheet" href="/assets/css/prose.css">
+
+</head>
+<body class="">
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="/">thefreedomdoor<span class="brand-dot">.</span></a>
+    <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></div>
+
+<main class="article-page">
+  <div class="article-shell">
+    <article class="article">
+      <header class="article-head">
+        <p class="kicker">NOTE · 2026</p>
+        <h1>2026-12-05 – 12-11 周记：Kaggle：从 0.438 到 0.578</h1>
+        <div class="article-meta">
+          <time datetime="2026-12-11">2026-12-11</time>
+          <span class="dot"></span>
+          <span>543 字 · 1 分钟</span>
+          <span class="dot"></span><span>周记 · Kaggle</span>
+        </div>
+        <p class="article-summary">两次提交的预算、八模型四架构的嵌套五折，和一条 636MB 上传三小时的窄带——分数是离线评测一分一分抠出来的。</p>
+      </header>
+      <div class="article-body prose">
+<h2 id="接手" tabindex="-1">接手</h2>
+<p>12-06 接手时，公榜 0.438，当天只剩两次提交。任务是把 18 类作者的短文本按 Balanced Accuracy 分类。</p>
+<p>第一件事不是改模型，是定策略：两次提交只交「离线嵌套折明显更强」的版本，不做公榜试探。理由是提交次数太少，任何一次试探都可能是最后一次。</p>
+<h2 id="爬坡" tabindex="-1">爬坡</h2>
+<p>v5 公榜 0.477，v6 公榜 0.486——都是逐文本融合的小步。真正跳一下是 v7：八个模型、四种架构，嵌套五折，离线 0.55380 BAcc / 1.18601 LL，打包 11.71GB。这是第一次把「离线分数」当成可比较的坐标。</p>
+<p>v8 加 Qwen3-1.7B 的 LoRA，0.56751；v9 用六个本地模型，0.57159；再换 smollm 的六模型组合，0.57752 / 1.12830——这是本周最好的一版。</p>
+<p>特征也在长：249 维的风格计量特征，大小写与标点的 char(2,6)+word(1,3) 池化，BPE 词表的 SVC，最后一层是 StyloResMLP 与 LightGBM 在五万一千七百行、三百零二列上的堆叠。</p>
+<h2 id="窄带" tabindex="-1">窄带</h2>
+<p>最大的摩擦不是模型，是上传：55KB/s，636MB 的数据集走到 1% 用了两分四十三秒，预计三小时以上。本机没有 Kaggle 凭据，数据集要手动传、notebook 要手动跑，所以每次实验的周期被拉成「跑一晚上、第二天看结果」。</p>
+<p>公榜的参照也记下来了：榜首 0.835（UC Berkeley），第十名 0.804。离前十还有 0.23，这个差距不是调参能补的，得换更硬的 backbone 或更多外部数据。</p>
+<p>v10 的 8B 训练目录已经建好，打包成 kernel，但还没出结果；v9 的最佳版本也还没提交。</p>
+<h2 id="教训" tabindex="-1">教训</h2>
+<p>离线分数与公榜分数之间隔着一层看不见的分布差。v7 之所以可信，是因为离线评测用的是嵌套折——模型选择与最终评分分开，不是拿同一份分数反复调。后来几次提升幅度变小，也是因为特征到了边际。下周先把 v10 跑完，再用一次提交验证 0.578 是不是这批数据的上限。</p>
+
+      </div>
+      <footer class="article-foot">
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-11-qqbot.html"><span class="dir">← 上一篇</span> 2026-12-05 – 12-11 周记：QQbot：给巡检装一只盯 SSH 的眼睛</a>
+        <a href="/inside/blog.html"><span class="dir">目录</span></a>
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-11-coursework.html"><span class="dir">下一篇 →</span> 2026-12-05 – 12-11 周记：课业、报告与一只被去重的贪吃蛇</a>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="文章目录">
+  <p class="toc-title">Contents</p>
+  <ul><li class="toc-h2"><a href="#%E6%8E%A5%E6%89%8B">接手</a></li><li class="toc-h2"><a href="#%E7%88%AC%E5%9D%A1">爬坡</a></li><li class="toc-h2"><a href="#%E7%AA%84%E5%B8%A6">窄带</a></li><li class="toc-h2"><a href="#%E6%95%99%E8%AE%AD">教训</a></li></ul>
+</nav>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>© 2026 thefreedomdoor</span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/toc.js" defer></script>
+</body>
+</html>

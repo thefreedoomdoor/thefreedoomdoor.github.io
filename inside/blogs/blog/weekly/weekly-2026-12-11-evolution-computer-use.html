@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-05 – 12-11 周记：电脑操作插件：从「够得着」到「点得准」 · thefreedomdoor&#39;s blog</title>
+<meta name="description" content="二十一个提交、二百四十一项测试门禁：UI Automation 并进主线，缩放、截图与断线重连一起补齐，「关窗算不算完成」在真机上一条条验收。">
+<meta name="theme-color" content="#08090a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026-12-05 – 12-11 周记：电脑操作插件：从「够得着」到「点得准」 · thefreedomdoor&#39;s blog">
+<meta property="og:description" content="二十一个提交、二百四十一项测试门禁：UI Automation 并进主线，缩放、截图与断线重连一起补齐，「关窗算不算完成」在真机上一条条验收。">
+<meta property="og:url" content="https://thefreedomdoor.dpdns.org/inside/blogs/blog/weekly/weekly-2026-12-11-evolution-computer-use.html">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/print.css" media="print">
+<link rel="stylesheet" href="/assets/css/prose.css">
+
+</head>
+<body class="">
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="/">thefreedomdoor<span class="brand-dot">.</span></a>
+    <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></div>
+
+<main class="article-page">
+  <div class="article-shell">
+    <article class="article">
+      <header class="article-head">
+        <p class="kicker">NOTE · 2026</p>
+        <h1>2026-12-05 – 12-11 周记：电脑操作插件：从「够得着」到「点得准」</h1>
+        <div class="article-meta">
+          <time datetime="2026-12-11">2026-12-11</time>
+          <span class="dot"></span>
+          <span>876 字 · 2 分钟</span>
+          <span class="dot"></span><span>周记 · 电脑操作</span>
+        </div>
+        <p class="article-summary">二十一个提交、二百四十一项测试门禁：UI Automation 并进主线，缩放、截图与断线重连一起补齐，「关窗算不算完成」在真机上一条条验收。</p>
+      </header>
+      <div class="article-body prose">
+<h2 id="这一周的主线" tabindex="-1">这一周的主线</h2>
+<p>二十一个提交，集中在三天：周日合并 UI Automation，周三修截图与缩放，周四补断线重连。最长的一段主会话三千零四十九条消息，没写多少新功能，大部分时间在做验收与收尾。</p>
+<h2 id="第三只手-ui-automation" tabindex="-1">第三只手：UI Automation</h2>
+<p>很多程序不认后台消息——Java、Tk、Electron、WebView2、Qt 这些，把键鼠消息投进窗口，它当没看见。以前遇到这类程序只能请用户切前台；这周把 UI Automation 接进输入投递链：先列出控件与编号，再按编号 invoke、setValue、select、toggle，读文字用 getText，等控件用 wait，全程不抢焦点。</p>
+<p>提交里，<code>d4f0e9f</code> 是「通过 UI Automation 驱动 Windows 程序」，<code>c23380d</code> 一次补齐桌面剪贴板、iframe、对话框、标签页与 UIA 的读写等待，<code>668e410</code> 把「uia 动作关掉窗口」算作完成任务——这条看着小，其实是验收口径：关窗不是副作用，是任务完成的一种。</p>
+<p>十二月初还留着一个 A16 的尾巴：网页指针的尺寸证据。这周它被撤了，项目定性为「测试功能、已停更」，分支冻结在一个只读提交上；主线不再等它，验收改成对真实程序做。合并后的门禁：类型检查零错误、构建零错误、二百四十一项测试二百三十九通过、两项跳过。</p>
+<h2 id="三千零四十九条消息的主会话" tabindex="-1">三千零四十九条消息的主会话</h2>
+<p>这段会话大部分时间在做三件事：让子 Agent 修测试计数基线，在真机上确认 F4/F5/F6 三个 UIA 关窗场景，把插件显示名从工作区名改成包名。到周四下午，仓库里多了一份「目录与流程」说明——不是给用户看的，是给下一个接手的人看的：哪个目录是源码、哪个是产物、哪些操作已经存成可回放的步骤。</p>
+<h2 id="缩放-从-一次裁一张-到-六级放大" tabindex="-1">缩放：从「一次裁一张」到「六级放大」</h2>
+<p>以前的放大是一次性裁剪：给一个框，返回一张图，再想细看就没有了。<code>06dd2d0</code> 换成渐进多级：第一次在整图上框，之后可以在上一张放大图上继续框，最多六级，每次结果都给出「这块在整图的位置和大小」和「局部像素 → 整图坐标」的换算公式。点击一律用整图坐标。</p>
+<p>配套两刀：<code>bdce696</code> 把每步的全屏截图缩小，画面没变就不再附同一张图；<code>dc29733</code> 缩短等待与轮询、预热 helper、连点连输用 quiet 跳过逐步截图。三条加在一起，才是「后台模式不抢焦点」能连续跑的前提。</p>
+<h2 id="断线之后" tabindex="-1">断线之后</h2>
+<p><code>a834ab1</code> 做了两件事：CDP socket 断了自动重连，以及每个标签页标注它属于哪个系统窗口。<code>8ceb149</code> 更早一点：网页任务优先走 Agent 自己的浏览器，不再借用用户的浏览器。</p>
+<p>接手文档里还写清了一条边界：fork 是唯一推送目标，上游仓库只读——免得下次又把补丁推到没有权限的地方。</p>
+<h2 id="还剩什么" tabindex="-1">还剩什么</h2>
+<p>UIA 的真机验收还没全收：现在能读控件、能点、能等，但「关窗之后进程是否真的退出」「弹窗挡住时怎么办」这类边角还要一条条过。缩放与重连只是让长任务不中断，不等于长任务跑得对——下周该跑一次跨天的真机任务。</p>
+
+      </div>
+      <footer class="article-foot">
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-11-overview.html"><span class="dir">← 上一篇</span> 2026-12-05 – 12-11 周记：概览</a>
+        <a href="/inside/blog.html"><span class="dir">目录</span></a>
+        <span></span>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="文章目录">
+  <p class="toc-title">Contents</p>
+  <ul><li class="toc-h2"><a href="#%E8%BF%99%E4%B8%80%E5%91%A8%E7%9A%84%E4%B8%BB%E7%BA%BF">这一周的主线</a></li><li class="toc-h2"><a href="#%E7%AC%AC%E4%B8%89%E5%8F%AA%E6%89%8B-ui-automation">第三只手：UI Automation</a></li><li class="toc-h2"><a href="#%E4%B8%89%E5%8D%83%E9%9B%B6%E5%9B%9B%E5%8D%81%E4%B9%9D%E6%9D%A1%E6%B6%88%E6%81%AF%E7%9A%84%E4%B8%BB%E4%BC%9A%E8%AF%9D">三千零四十九条消息的主会话</a></li><li class="toc-h2"><a href="#%E7%BC%A9%E6%94%BE-%E4%BB%8E-%E4%B8%80%E6%AC%A1%E8%A3%81%E4%B8%80%E5%BC%A0-%E5%88%B0-%E5%85%AD%E7%BA%A7%E6%94%BE%E5%A4%A7">缩放：从「一次裁一张」到「六级放大」</a></li><li class="toc-h2"><a href="#%E6%96%AD%E7%BA%BF%E4%B9%8B%E5%90%8E">断线之后</a></li><li class="toc-h2"><a href="#%E8%BF%98%E5%89%A9%E4%BB%80%E4%B9%88">还剩什么</a></li></ul>
+</nav>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>© 2026 thefreedomdoor</span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/toc.js" defer></script>
+</body>
+</html>

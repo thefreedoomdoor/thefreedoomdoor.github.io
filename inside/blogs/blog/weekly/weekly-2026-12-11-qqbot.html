@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-05 – 12-11 周记：QQbot：给巡检装一只盯 SSH 的眼睛 · thefreedomdoor&#39;s blog</title>
+<meta name="description" content="一次持续数小时的 SSH 全断，换来第 21 个巡检项、四道回滚保护与一条「证据不足就不报警」的新规矩。">
+<meta name="theme-color" content="#08090a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026-12-05 – 12-11 周记：QQbot：给巡检装一只盯 SSH 的眼睛 · thefreedomdoor&#39;s blog">
+<meta property="og:description" content="一次持续数小时的 SSH 全断，换来第 21 个巡检项、四道回滚保护与一条「证据不足就不报警」的新规矩。">
+<meta property="og:url" content="https://thefreedomdoor.dpdns.org/inside/blogs/blog/weekly/weekly-2026-12-11-qqbot.html">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/print.css" media="print">
+<link rel="stylesheet" href="/assets/css/prose.css">
+
+</head>
+<body class="">
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="/">thefreedomdoor<span class="brand-dot">.</span></a>
+    <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></div>
+
+<main class="article-page">
+  <div class="article-shell">
+    <article class="article">
+      <header class="article-head">
+        <p class="kicker">NOTE · 2026</p>
+        <h1>2026-12-05 – 12-11 周记：QQbot：给巡检装一只盯 SSH 的眼睛</h1>
+        <div class="article-meta">
+          <time datetime="2026-12-11">2026-12-11</time>
+          <span class="dot"></span>
+          <span>754 字 · 2 分钟</span>
+          <span class="dot"></span><span>周记 · QQbot</span>
+        </div>
+        <p class="article-summary">一次持续数小时的 SSH 全断，换来第 21 个巡检项、四道回滚保护与一条「证据不足就不报警」的新规矩。</p>
+      </header>
+      <div class="article-body prose">
+<h2 id="事故" tabindex="-1">事故</h2>
+<p>12-04 上午，服务器 SSH 全断，持续数小时。三件事叠在一起：公钥文件被清成零字节；抢修时一条替换命令把「禁止密码登录」写成 <code>PermitRootLogin.yes</code>——点号不是空格，配置非法，sshd 起不来；本机代理的出口地址又被服务商防爆破机制拦了，连端口探测都被本地代理伪造。</p>
+<p>更刺眼的是巡检：二十项，没有一项盯 sshd。机器连不上，巡检还在报「一切正常」。</p>
+<h2 id="第-21-项" tabindex="-1">第 21 项</h2>
+<p><code>1.105</code> 加了「SSH 服务」：systemctl 看服务、ss 看 22 端口、sshd -t 验配置、sshd -T 读生效值；判六类异常——服务没跑、22 没监听、配置校验失败、公钥文件缺失或为空、权限不是 600/400、密码或公钥登录被关。判定拆成四个纯函数，能单测：端口解析、生效配置解析、公钥计数、公钥文件读取。</p>
+<p>飞书侧 <code>/ssh</code> 只读输出七行；<code>/sshfix</code> 要一个环境开关才允许，默认关。真正动手的脚本有四道保护：改前备份到带时间戳的目录；sshd -t 不过立即还原；重启失败立即还原；重启后两秒内必须 active 且 22 在听，否则还原；改完十分钟内没收到确认，自动回滚。</p>
+<p>验证不是「看起来能跑」：本地三百零三项测试通过，服务器二百七十九项通过；坏配置与六秒超时两条路径都实测还原成功，文件哈希回到改前的值。</p>
+<h2 id="闭嘴也是一种能力" tabindex="-1">闭嘴也是一种能力</h2>
+<p><code>1.106</code> 修的是误报。SSH 那条：cron 的 PATH 只有 <code>/usr/bin:/bin</code>，sshd 在 <code>/usr/sbin</code>，一条「命令不存在」被当成配置校验失败，每轮都报。修法是先把 sshd 的绝对路径找出来，再给脚本补 PATH。</p>
+<p>QQ 登录态那条更绕：原来只看 napcat 日志三小时窗口里的关键字，安静群没人说话、日志只剩心跳，就判「疑似离线」，再按三十分钟冷却反复发，过一会儿又发「已恢复」。改成先问 NapCat 的 WebUI 接口，用 token 的 sha256 换 Bearer 凭据，凭据缓存十分钟绕开登录限流；接口不可用才回日志，且窗口内没有事件时改说「证据不足，暂不告警」。</p>
+<p>改完之后，本地三百一十七项、服务器二百九十三项测试通过；真机在只有 <code>/usr/bin:/bin</code> 的环境里 dry-run，SSH 与 QQ 两项都报正常。</p>
+<h2 id="顺手" tabindex="-1">顺手</h2>
+<p><code>1.107</code> 把一台旧机改成 agent 沙箱：Python 3.12、Node 22、uv、ripgrep、ffmpeg、git、编译工具链；装了两个 coding agent 的 CLI，带一个网页面板。定位是「纯代码任务」，不碰需要桌面与应用的重活。</p>
+<h2 id="欠账" tabindex="-1">欠账</h2>
+<p>本地仓库还是没有新提交，进度文档停在 <code>1.107</code>（二百五十三 KB）；服务器侧的改动都在服务器上。批次 A 九项原封不动——这是它第四次进「下周」。</p>
+
+      </div>
+      <footer class="article-foot">
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-04-minimaxh3.html"><span class="dir">← 上一篇</span> 2026-11-28 – 12-04 周记：把片场装进 MCP</a>
+        <a href="/inside/blog.html"><span class="dir">目录</span></a>
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-11-kaggle.html"><span class="dir">下一篇 →</span> 2026-12-05 – 12-11 周记：Kaggle：从 0.438 到 0.578</a>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="文章目录">
+  <p class="toc-title">Contents</p>
+  <ul><li class="toc-h2"><a href="#%E4%BA%8B%E6%95%85">事故</a></li><li class="toc-h2"><a href="#%E7%AC%AC-21-%E9%A1%B9">第 21 项</a></li><li class="toc-h2"><a href="#%E9%97%AD%E5%98%B4%E4%B9%9F%E6%98%AF%E4%B8%80%E7%A7%8D%E8%83%BD%E5%8A%9B">闭嘴也是一种能力</a></li><li class="toc-h2"><a href="#%E9%A1%BA%E6%89%8B">顺手</a></li><li class="toc-h2"><a href="#%E6%AC%A0%E8%B4%A6">欠账</a></li></ul>
+</nav>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>© 2026 thefreedomdoor</span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/toc.js" defer></script>
+</body>
+</html>
