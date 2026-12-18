@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-12 – 12-18 周记：课业：五份模式识别实验与一次电路去重 · thefreedomdoor&#39;s blog</title>
+<meta name="description" content="从手写感知器、手写 KNN 与 CART 到 KDDCup99 上的九个模型，模式识别实验一至五全部交付；顺手把一份 Logisim 电路做成了功能一致、外观不同的去重版本。">
+<meta name="theme-color" content="#08090a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026-12-12 – 12-18 周记：课业：五份模式识别实验与一次电路去重 · thefreedomdoor&#39;s blog">
+<meta property="og:description" content="从手写感知器、手写 KNN 与 CART 到 KDDCup99 上的九个模型，模式识别实验一至五全部交付；顺手把一份 Logisim 电路做成了功能一致、外观不同的去重版本。">
+<meta property="og:url" content="https://thefreedomdoor.dpdns.org/inside/blogs/blog/weekly/weekly-2026-12-18-coursework.html">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/print.css" media="print">
+<link rel="stylesheet" href="/assets/css/prose.css">
+
+</head>
+<body class="">
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="/">thefreedomdoor<span class="brand-dot">.</span></a>
+    <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></div>
+
+<main class="article-page">
+  <div class="article-shell">
+    <article class="article">
+      <header class="article-head">
+        <p class="kicker">NOTE · 2026</p>
+        <h1>2026-12-12 – 12-18 周记：课业：五份模式识别实验与一次电路去重</h1>
+        <div class="article-meta">
+          <time datetime="2026-12-18">2026-12-18</time>
+          <span class="dot"></span>
+          <span>624 字 · 2 分钟</span>
+          <span class="dot"></span><span>周记 · 课业</span>
+        </div>
+        <p class="article-summary">从手写感知器、手写 KNN 与 CART 到 KDDCup99 上的九个模型，模式识别实验一至五全部交付；顺手把一份 Logisim 电路做成了功能一致、外观不同的去重版本。</p>
+      </header>
+      <div class="article-body prose">
+<h2 id="一周交齐五份报告" tabindex="-1">一周交齐五份报告</h2>
+<p>周五傍晚起手，到周二晚上收尾，模式识别实验一至五全部交付。每份报告都有对应的自动生成脚本，读运行结果 JSON 生成文档，改数据重跑即可。</p>
+<p><strong>实验一 · 线性与非线性分类器</strong>（周六，Iris 数据集）。三类样本各五十条，按七三划分后训练五个模型：手写多类感知器 96.00%、手写 hinge 损失线性 SVM 96.00%、线性核 SVM 98.00%、RBF 核 SVM 96.00%。中间踩了一个小坑：<code>LinearSVC</code> 在 Iris 上表现不如预期，换成 <code>SVC(kernel='linear', C=0.1)</code> 后恢复，还补了 Perceptron 与 hinge SVM 的手写实现并和 sklearn 对拍。</p>
+<p><strong>实验二 · 非参数机器学习</strong>（周日）。四类手势、二十一个关键点展成四十二维，共 4,787 条样本。手写 KNN 取 K=1 达 99.75%，手写 CART 决策树 96.99%，sklearn 决策树 97.99%。两个模型都从零实现，再拿库版本做对照。</p>
+<p><strong>实验三 · 聚类分析</strong>与<strong>实验四 · 图像分类与遥感场景分类</strong>（周日收尾）。两份报告分别约 1.6 MB 与 2.5 MB，以文档形式交付。</p>
+<p><strong>实验五 · 网络入侵检测</strong>（周六，最大的一份）。KDDCup99 10% 子集，494,021 条、41 维特征；二分类与五分类两个任务，九个模型：逻辑回归、决策树、随机森林、朴素贝叶斯、线性 SVM、DNN、CNN、GRU、CNN-LSTM。随机森林二分类准确率 99.97%，五分类准确率 99.96%、宏 F1 0.9306。报告 1 MB、PDF 1.7 MB，另附源码压缩包。</p>
+<p>运行环境统一为 Python 3.12、PyTorch 2.6（CUDA 12.6）、Keras 3.16。</p>
+<h2 id="贪吃蛇-功能一致-外观不同" tabindex="-1">贪吃蛇：功能一致，外观不同</h2>
+<p>12-11 晚上到 12-13 下午，六十六条用户消息、一千二百四十四轮工具调用：把一份 Logisim 的贪吃蛇电路改成「功能一致、只是外观不同」的去重版本。</p>
+<p>难点在于电路不是代码，改一根线就可能让整张网表失效。做法是写一批 Java 探针直接加载 <code>.circ</code>：看能不能加载、跑仿真、查端口、查连线重叠、查元件越界、导出网表、渲染成图；再用 Python 脚本做转换——镜像主区、把明线改走隧道。改完用探针逐项对比原版与副本的仿真行为，最终交付一个 1.08 MB 的副本电路和一份 1.09 MB 的设计报告。</p>
+
+      </div>
+      <footer class="article-foot">
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-18-toolchain.html"><span class="dir">← 上一篇</span> 2026-12-12 – 12-18 周记：杂记：影子环境、剪辑器与一次升级</a>
+        <a href="/inside/blog.html"><span class="dir">目录</span></a>
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-18-overview.html"><span class="dir">下一篇 →</span> 2026-12-12 – 12-18 周记：概览</a>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="文章目录">
+  <p class="toc-title">Contents</p>
+  <ul><li class="toc-h2"><a href="#%E4%B8%80%E5%91%A8%E4%BA%A4%E9%BD%90%E4%BA%94%E4%BB%BD%E6%8A%A5%E5%91%8A">一周交齐五份报告</a></li><li class="toc-h2"><a href="#%E8%B4%AA%E5%90%83%E8%9B%87-%E5%8A%9F%E8%83%BD%E4%B8%80%E8%87%B4-%E5%A4%96%E8%A7%82%E4%B8%8D%E5%90%8C">贪吃蛇：功能一致，外观不同</a></li></ul>
+</nav>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>© 2026 thefreedomdoor</span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/toc.js" defer></script>
+</body>
+</html>

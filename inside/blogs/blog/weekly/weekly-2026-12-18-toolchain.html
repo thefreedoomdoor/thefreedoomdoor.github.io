@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-12 – 12-18 周记：杂记：影子环境、剪辑器与一次升级 · thefreedomdoor&#39;s blog</title>
+<meta name="description" content="给插件作者做了一个影子应用环境，把开源剪辑器部署起来接上连接器，顺手升级 Git、搭了 Everything 搜索连接器，还评估了手机上跑 iDroid 的可行性。">
+<meta name="theme-color" content="#08090a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026-12-12 – 12-18 周记：杂记：影子环境、剪辑器与一次升级 · thefreedomdoor&#39;s blog">
+<meta property="og:description" content="给插件作者做了一个影子应用环境，把开源剪辑器部署起来接上连接器，顺手升级 Git、搭了 Everything 搜索连接器，还评估了手机上跑 iDroid 的可行性。">
+<meta property="og:url" content="https://thefreedomdoor.dpdns.org/inside/blogs/blog/weekly/weekly-2026-12-18-toolchain.html">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/print.css" media="print">
+<link rel="stylesheet" href="/assets/css/prose.css">
+
+</head>
+<body class="">
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="/">thefreedomdoor<span class="brand-dot">.</span></a>
+    <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></div>
+
+<main class="article-page">
+  <div class="article-shell">
+    <article class="article">
+      <header class="article-head">
+        <p class="kicker">NOTE · 2026</p>
+        <h1>2026-12-12 – 12-18 周记：杂记：影子环境、剪辑器与一次升级</h1>
+        <div class="article-meta">
+          <time datetime="2026-12-18">2026-12-18</time>
+          <span class="dot"></span>
+          <span>1033 字 · 3 分钟</span>
+          <span class="dot"></span><span>周记 · 工具链</span>
+        </div>
+        <p class="article-summary">给插件作者做了一个影子应用环境，把开源剪辑器部署起来接上连接器，顺手升级 Git、搭了 Everything 搜索连接器，还评估了手机上跑 iDroid 的可行性。</p>
+      </header>
+      <div class="article-body prose">
+<h2 id="影子环境" tabindex="-1">影子环境</h2>
+<p>插件改一行代码就要重启应用，重启就会打断正在跑的长会话——这是开发应用插件时一直绕不开的矛盾。周三晚上到周五中午，一百七十八条用户消息、四百三十五轮工具调用，做出了 <code>virtual-harness</code>：在同一个应用安装上另开一个独立的窗口，独立的配置目录、独立的 profile、独立进程和端口。</p>
+<p>它的做法是「一次性克隆」：每次启动或重启都从源配置目录现做一份全新拷贝，停掉时这份拷贝直接删掉；影子与真实应用不共用内核，影子崩溃或删除都不影响真实进程。每次重启后影子都是干净的，上一轮试验留下的临时文件和会话全部消失。</p>
+<p>命令一整套：<code>doctor</code> 自检、<code>create</code> 新建并启动、<code>list</code>、<code>status --memory</code> 看整个进程树内存、<code>logs</code>、<code>restart</code>、<code>stop</code>、<code>destroy --yes</code>；默认同时运行上限三个实例，克隆带模板缓存，也支持 <code>--fresh</code> 丢弃模板重建。源码分成管理器、快照、克隆、路径重写、锁、安全、进程与启动器等模块，另有三份文档：架构、安全、验证。演示实例已经停掉销毁，只留了模板缓存。</p>
+<h2 id="部署-opencut-ai" tabindex="-1">部署 OpenCut AI</h2>
+<p>周二晚上到周三下午，一百九十三条用户消息、六百六十三轮工具调用：把开源剪辑器 OpenCut AI 拉到本地部署，并接上应用的连接器。</p>
+<p>Web 端用 bun 起开发服务，健康检查返回 200；依赖的 Docker 容器——数据库、Redis、Serverless Redis HTTP——三个全部健康；连接器插件写好配置、说明和本地化文件。中途应用重启让本地服务短暂中断，之后全部拉起，之前的修改没有丢。</p>
+<h2 id="dsh-本体的零碎修补" tabindex="-1">DSH 本体的零碎修补</h2>
+<p>应用本体这周没有提交，但工作树里多了几样东西：</p>
+<ul>
+<li><strong>Everything 搜索连接器</strong>：给应用搭了一个本地文件搜索的 MCP 服务，二十八条用户消息、二百七十九轮工具调用。</li>
+<li><strong>清理过程文件</strong>：扫描并删除应用开发留下的过程文件，保留会话、附件、配置、安装包缓存和十一个仍在使用的临时目录（约三十 MB）。</li>
+<li><strong>「脚本」Agent 诊断</strong>：一个名为「脚本」的 Agent 评分只有 45/100——缓存 0/35、可靠性 0/20、文件占比 44%、会话占比 43%、每轮增长 +65。诊断产出报告、诊断数据、参考补丁和复现指标脚本；因为拿不到源码，补丁没有应用，只给了验收目标：总分不低于 70、可靠性不低于 18/20、文件占比压到 20–25%、缓存不低于 20/35。</li>
+<li><strong>升级 Git</strong>：从 2024 年的版本升到 v2.56.1.windows.2（11 月 30 日发布），安装包 SHA-256 与官方一致、签名有效，管理员静默安装，用户名与邮箱未变，仓库 HEAD 正常，临时包已清理。</li>
+</ul>
+<h2 id="手机上的-idroid" tabindex="-1">手机上的 iDroid</h2>
+<p>周二晚上四十分钟，十条用户消息：评估一个把 iOS 环境装进容器的开源项目 iDroid 能不能 Docker 化。顺手在真机上装了 v0.8 的 APK，校验和与官方一致，能启动到欢迎页——但 iOS 27.2.1 的镜像要下载 10.8 GB，手机存储已经用了 95%、只剩 12 GB，离官方要求的约 50 GB 差得远。后面还要解除 Android 的子进程限制，留给下次。</p>
+<h2 id="两个小东西" tabindex="-1">两个小东西</h2>
+<ul>
+<li><strong>鹈鹕骑自行车</strong>：周一做了两版 SVG 动画。第一版是一张单文件 HTML；晚上从零重绘成内联 SVG 加 SMIL 动画，带播放/暂停、0.5–2 倍速、重播和下载按钮，海边公路、灯塔、帆船和视差滚动的灌木，鹈鹕戴着红围巾。做了 XML 良构校验和浏览器渲染检查。</li>
+<li><strong>反向传播链式法则可视化</strong>：周二下午一份单文件 HTML 加预览图，把链式法则的计算图展开成可看的演示。</li>
+</ul>
+
+      </div>
+      <footer class="article-foot">
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-11-evolution-computer-use.html"><span class="dir">← 上一篇</span> 2026-12-05 – 12-11 周记：电脑操作插件：从「够得着」到「点得准」</a>
+        <a href="/inside/blog.html"><span class="dir">目录</span></a>
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-18-coursework.html"><span class="dir">下一篇 →</span> 2026-12-12 – 12-18 周记：课业：五份模式识别实验与一次电路去重</a>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="文章目录">
+  <p class="toc-title">Contents</p>
+  <ul><li class="toc-h2"><a href="#%E5%BD%B1%E5%AD%90%E7%8E%AF%E5%A2%83">影子环境</a></li><li class="toc-h2"><a href="#%E9%83%A8%E7%BD%B2-opencut-ai">部署 OpenCut AI</a></li><li class="toc-h2"><a href="#dsh-%E6%9C%AC%E4%BD%93%E7%9A%84%E9%9B%B6%E7%A2%8E%E4%BF%AE%E8%A1%A5">DSH 本体的零碎修补</a></li><li class="toc-h2"><a href="#%E6%89%8B%E6%9C%BA%E4%B8%8A%E7%9A%84-idroid">手机上的 iDroid</a></li><li class="toc-h2"><a href="#%E4%B8%A4%E4%B8%AA%E5%B0%8F%E4%B8%9C%E8%A5%BF">两个小东西</a></li></ul>
+</nav>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>© 2026 thefreedomdoor</span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/toc.js" defer></script>
+</body>
+</html>

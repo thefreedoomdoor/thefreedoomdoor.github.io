@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-12 – 12-18 周记：电脑操作插件：给程序开一个子会话桌面 · thefreedomdoor&#39;s blog</title>
+<meta name="description" content="四十一个提交、二十五段子 Agent、七百四十一项测试：插件把「子会话模式」从可行性研究做到真机打通，又在三轮验收里修掉弹窗风暴、工具表重置、旧帧回放和白底白字。">
+<meta name="theme-color" content="#08090a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026-12-12 – 12-18 周记：电脑操作插件：给程序开一个子会话桌面 · thefreedomdoor&#39;s blog">
+<meta property="og:description" content="四十一个提交、二十五段子 Agent、七百四十一项测试：插件把「子会话模式」从可行性研究做到真机打通，又在三轮验收里修掉弹窗风暴、工具表重置、旧帧回放和白底白字。">
+<meta property="og:url" content="https://thefreedomdoor.dpdns.org/inside/blogs/blog/weekly/weekly-2026-12-18-evolution-computer-use.html">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/print.css" media="print">
+<link rel="stylesheet" href="/assets/css/prose.css">
+
+</head>
+<body class="">
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="/">thefreedomdoor<span class="brand-dot">.</span></a>
+    <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></div>
+
+<main class="article-page">
+  <div class="article-shell">
+    <article class="article">
+      <header class="article-head">
+        <p class="kicker">NOTE · 2026</p>
+        <h1>2026-12-12 – 12-18 周记：电脑操作插件：给程序开一个子会话桌面</h1>
+        <div class="article-meta">
+          <time datetime="2026-12-18">2026-12-18</time>
+          <span class="dot"></span>
+          <span>1592 字 · 4 分钟</span>
+          <span class="dot"></span><span>周记 · 电脑操作</span>
+        </div>
+        <p class="article-summary">四十一个提交、二十五段子 Agent、七百四十一项测试：插件把「子会话模式」从可行性研究做到真机打通，又在三轮验收里修掉弹窗风暴、工具表重置、旧帧回放和白底白字。</p>
+      </header>
+      <div class="article-body prose">
+<h2 id="这一周的主线" tabindex="-1">这一周的主线</h2>
+<p>四十一个提交，二十五段子 Agent 会话，两段一直在跑的主会话。方向只有一个：给「电脑操作」加第三种模式。</p>
+<p>原来的两种模式各有边界。后台模式把键鼠消息投给窗口，不动用户的鼠标，但管理员程序、Chromium/Electron、Qt、Java、WebView2 这类程序不认；前台模式真动键鼠，又等于接管了用户的桌面。这周做的 <strong>session 模式</strong>（子会话）：在独立的 Windows 子会话容器里用真实输入，不占主桌面的键鼠，也不抢焦点。</p>
+<h2 id="从可行性研究到真机打通" tabindex="-1">从可行性研究到真机打通</h2>
+<p>周一的提交还是文档：<code>0beaf83</code> 写下子会话桌面模式的可行性研究。周二 <code>c5a77fe</code> 把管道握手冒烟和真机探测工具搭起来，<code>76e30d5</code> 记下系统开关 <code>WTSIsChildSessionsEnabled</code> 的只读探测结果。到周二晚上，文档里写着「发现跨会话 IPC 缺口」；一小时后变成「跨会话 IPC 解决，端到端冒烟通过」。</p>
+<p>周三 <code>62de0e7</code> 把真机子会话启动器和管道冒烟收拢成一套。周四 <code>9ea6d6c</code> 是这一周的收口提交：会话容器修复、前台提示音、MCP 冲突清理三件事一起进分支 <code>feat/session-container</code>。</p>
+<p>真机验收记录里，链路是这样的：切到 session 模式 → 启动子会话宿主（WinForms STA 窗口 + <code>MsTscAx</code> 控件连接子会话）→ helper 投递 → 在子会话里打开程序、截图、读控件、发真实输入 → 审计轨迹记下 <code>mode: 'session'</code> 和 <code>sessionId</code> → 切回 off。四道门禁通过。</p>
+<p>验收里还留了一条实事求是的备注：用户已经在周三晚上重启过 Windows，但环境探测仍报「需要重启」——逐项核对后发现是系统更新留下的一个与本项目无关的待改名文件。处理方式是不改注册表、不再重启，按实质就绪继续验证，并把这条事实写进记录。</p>
+<h2 id="四波次与三份验收" tabindex="-1">四波次与三份验收</h2>
+<p>任务被拆成 W0 到 W3 四个波次，外加 T1–T5 五张任务书，派给二十多段子 Agent：</p>
+<ul>
+<li><strong>T1 会话生命周期</strong>：并发启动只连接一次、用 epoch 判定中止、先断开再释放，结束时清掉本次与孤儿子会话；新增一套只针对当前用户、非控制台、非当前进程的清理逻辑。</li>
+<li><strong>T2 预览帧桥</strong>：两条写 PNG 的路径共用同一套编码与序列化，帧桥子进程异常退出时收敛状态。</li>
+<li><strong>T3 设置页预览按钮</strong>：帧率为 0 时直接提示「请先选择 30/60/120 fps」且不发请求；收到「未运行」时复位开关。</li>
+<li><strong>T4 隔离桌面的控件开关</strong>：根因是控件在非输入桌面上走 MSAA 代理时会调用 <code>SendInput</code> 抛异常，改成对带窗口句柄的复选框和按钮直接发 <code>BM_CLICK</code>。</li>
+<li><strong>T5 文档与架构</strong>：把权限边界、回退路径写进代码注释和架构文档。</li>
+</ul>
+<h2 id="验收翻出来的问题" tabindex="-1">验收翻出来的问题</h2>
+<p>12-17 的验收报告没有粉饰，列了一张「通过 / 失败 / 未验证」的表：</p>
+<ul>
+<li><strong>管理员程序的「需前台」提示文案没出现</strong>，返回的是 <code>PrintWindow failed</code>；提示音倒是响了，但触发源不是这次操作。</li>
+<li><strong>反向场景不可能安静</strong>：本来想验证「普通记事本后台操作不响铃」，结果发现只读的 <code>inspect_window</code> 正常输出里就包含「请用户同意切到前台模式」这句话，一调用必响。</li>
+<li><strong>设置页的「试听」按钮必然失败</strong>：拼接的音频地址少了一个问号。</li>
+<li><strong>预览帧率下拉框在深色主题下白底白字</strong>，只有高亮项看得见。</li>
+<li><strong>子会话模式在旧会话里被「需要重启」挡住</strong>，环境探测还没刷新。</li>
+</ul>
+<p>当晚的验收员会话又补了几条：切模式返回成功但配置没落盘；切换后工具表被重置成两个，必须再调一次入口工具才恢复；图片结果会回放旧帧，同一个哈希反复回放，让人误以为点偏了。</p>
+<h2 id="修复" tabindex="-1">修复</h2>
+<p><code>c24022e</code> 把子会话的辅助进程藏好、启动失败不再无限重试；<code>f77225c</code> 在诊断重启时忽略应用商店的待改名项；<code>29c9e77</code> 一次修三处——持久化模式切换、保持懒加载工具展开、给旧截图打标记。</p>
+<p>12-18 中午的复验：工具数二十二个（程序侧二十一个，多出收件箱读取）；懒加载首批两个、展开后全量；后台模式切换成功并落盘；首次调模式工具报 <code>unknown tool</code> 后能自愈。下午四点，子会话里成功打开了视频网站。傍晚的下拉框修复把两处 <code>&lt;option&gt;</code> 都显式设成主题色，并在真实设置页里验证，单测七项全过。</p>
+<p>那一周里最具体的一次翻车，是切到子会话后，屏幕上反复弹出 PowerShell 窗口，累计一百多个。三处原因叠在一起——创建进程时没设隐藏窗口标志、五处命令行漏了隐藏参数、启动失败没有冷却导致每一步都重新投递。修完之后，真机十三秒切成功，子会话里只剩一个没有主窗口的 helper 进程。</p>
+<h2 id="门禁与数字" tabindex="-1">门禁与数字</h2>
+<ul>
+<li>12-13：两份验收记录落盘（审计浮窗缩略、实际使用采纳），安全审计记录也在这一轮补齐。</li>
+<li>12-17：<code>npm test</code> 七百四十一项，七百三十九通过、两项跳过，退出码零；类型检查零错误。</li>
+<li>12-17 真机验收：子会话端到端打通；前台提示音机制可用，但触发条件与文案还要修。</li>
+<li>12-18：后台链路复验四项通过；下拉对比度修复七项单测通过。</li>
+</ul>
+<h2 id="还剩什么" tabindex="-1">还剩什么</h2>
+<p>子会话模式在真实场景里还只验证了「打开程序、读控件、发输入、切回来」。提示音的触发源、设置页试听、管理员程序的提示文案这三条还没闭环；子会话里的批量动作和网页工具没有测；跨天任务虽然一直在跑，但还没有一次专门为「重启后恢复」做的端到端验证。</p>
+
+      </div>
+      <footer class="article-foot">
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-18-overview.html"><span class="dir">← 上一篇</span> 2026-12-12 – 12-18 周记：概览</a>
+        <a href="/inside/blog.html"><span class="dir">目录</span></a>
+        <span></span>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="文章目录">
+  <p class="toc-title">Contents</p>
+  <ul><li class="toc-h2"><a href="#%E8%BF%99%E4%B8%80%E5%91%A8%E7%9A%84%E4%B8%BB%E7%BA%BF">这一周的主线</a></li><li class="toc-h2"><a href="#%E4%BB%8E%E5%8F%AF%E8%A1%8C%E6%80%A7%E7%A0%94%E7%A9%B6%E5%88%B0%E7%9C%9F%E6%9C%BA%E6%89%93%E9%80%9A">从可行性研究到真机打通</a></li><li class="toc-h2"><a href="#%E5%9B%9B%E6%B3%A2%E6%AC%A1%E4%B8%8E%E4%B8%89%E4%BB%BD%E9%AA%8C%E6%94%B6">四波次与三份验收</a></li><li class="toc-h2"><a href="#%E9%AA%8C%E6%94%B6%E7%BF%BB%E5%87%BA%E6%9D%A5%E7%9A%84%E9%97%AE%E9%A2%98">验收翻出来的问题</a></li><li class="toc-h2"><a href="#%E4%BF%AE%E5%A4%8D">修复</a></li><li class="toc-h2"><a href="#%E9%97%A8%E7%A6%81%E4%B8%8E%E6%95%B0%E5%AD%97">门禁与数字</a></li><li class="toc-h2"><a href="#%E8%BF%98%E5%89%A9%E4%BB%80%E4%B9%88">还剩什么</a></li></ul>
+</nav>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>© 2026 thefreedomdoor</span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/toc.js" defer></script>
+</body>
+</html>

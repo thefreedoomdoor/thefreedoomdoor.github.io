@@ -1,5 +1,61 @@
 [
   {
+    "title": "2026-12-12 – 12-18 周记：电脑操作插件：给程序开一个子会话桌面",
+    "url": "/inside/blogs/blog/weekly/weekly-2026-12-18-evolution-computer-use.html",
+    "date": "2026-12-18",
+    "tags": [
+      "周记",
+      "电脑操作"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "四十一个提交、二十五段子 Agent、七百四十一项测试：插件把「子会话模式」从可行性研究做到真机打通，又在三轮验收里修掉弹窗风暴、工具表重置、旧帧回放和白底白字。"
+  },
+  {
+    "title": "2026-12-12 – 12-18 周记：概览",
+    "url": "/inside/blogs/blog/weekly/weekly-2026-12-18-overview.html",
+    "date": "2026-12-18",
+    "tags": [
+      "周记",
+      "项目"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "四十三段会话、一万一千五百九十四次工具调用：电脑操作插件给程序开了一个独立的子会话桌面，影子环境把调试和长会话分开，五份模式识别实验报告和一次 Logisim 去重改造一起收尾。"
+  },
+  {
+    "title": "2026-12-12 – 12-18 周记：课业：五份模式识别实验与一次电路去重",
+    "url": "/inside/blogs/blog/weekly/weekly-2026-12-18-coursework.html",
+    "date": "2026-12-18",
+    "tags": [
+      "周记",
+      "课业"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "从手写感知器、手写 KNN 与 CART 到 KDDCup99 上的九个模型，模式识别实验一至五全部交付；顺手把一份 Logisim 电路做成了功能一致、外观不同的去重版本。"
+  },
+  {
+    "title": "2026-12-12 – 12-18 周记：杂记：影子环境、剪辑器与一次升级",
+    "url": "/inside/blogs/blog/weekly/weekly-2026-12-18-toolchain.html",
+    "date": "2026-12-18",
+    "tags": [
+      "周记",
+      "工具链"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "给插件作者做了一个影子应用环境，把开源剪辑器部署起来接上连接器，顺手升级 Git、搭了 Everything 搜索连接器，还评估了手机上跑 iDroid 的可行性。"
+  },
+  {
     "title": "2026-12-05 – 12-11 周记：电脑操作插件：从「够得着」到「点得准」",
     "url": "/inside/blogs/blog/weekly/weekly-2026-12-11-evolution-computer-use.html",
     "date": "2026-12-11",

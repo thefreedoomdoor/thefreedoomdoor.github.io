@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-12 – 12-18 周记：概览 · thefreedomdoor&#39;s blog</title>
+<meta name="description" content="四十三段会话、一万一千五百九十四次工具调用：电脑操作插件给程序开了一个独立的子会话桌面，影子环境把调试和长会话分开，五份模式识别实验报告和一次 Logisim 去重改造一起收尾。">
+<meta name="theme-color" content="#08090a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026-12-12 – 12-18 周记：概览 · thefreedomdoor&#39;s blog">
+<meta property="og:description" content="四十三段会话、一万一千五百九十四次工具调用：电脑操作插件给程序开了一个独立的子会话桌面，影子环境把调试和长会话分开，五份模式识别实验报告和一次 Logisim 去重改造一起收尾。">
+<meta property="og:url" content="https://thefreedomdoor.dpdns.org/inside/blogs/blog/weekly/weekly-2026-12-18-overview.html">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/print.css" media="print">
+<link rel="stylesheet" href="/assets/css/prose.css">
+
+</head>
+<body class="">
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="/">thefreedomdoor<span class="brand-dot">.</span></a>
+    <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></div>
+
+<main class="article-page">
+  <div class="article-shell">
+    <article class="article">
+      <header class="article-head">
+        <p class="kicker">NOTE · 2026</p>
+        <h1>2026-12-12 – 12-18 周记：概览</h1>
+        <div class="article-meta">
+          <time datetime="2026-12-18">2026-12-18</time>
+          <span class="dot"></span>
+          <span>1147 字 · 3 分钟</span>
+          <span class="dot"></span><span>周记 · 项目</span>
+        </div>
+        <p class="article-summary">四十三段会话、一万一千五百九十四次工具调用：电脑操作插件给程序开了一个独立的子会话桌面，影子环境把调试和长会话分开，五份模式识别实验报告和一次 Logisim 去重改造一起收尾。</p>
+      </header>
+      <div class="article-body prose">
+<h2 id="这一周" tabindex="-1">这一周</h2>
+<p>四十三段会话、一千七百一十六条用户消息、一万一千五百九十四次工具调用。会话数比上周多一点，但结构完全不同：真正在对话的主会话只有十来段，其余二十五段是子 Agent——插件把子会话模式的实施拆成四个波次、若干张任务书，派出去、验收、打回、再验收。</p>
+<p>主线仍是电脑操作插件：四十一个提交，从「后台模式够不着管理员程序、前台模式又要占用户的键鼠」这个老问题出发，做出第三种模式——在独立的 Windows 子会话里用真实输入。周五到周日是子会话环境的真机打通，周中一路修验收里翻出来的问题：弹出一百多个 PowerShell 窗口、切模式后工具表被重置、图片回放旧帧、设置页下拉白底白字。</p>
+<p>第二件是课业。模式识别实验一至五的报告在这周全部交齐，从手写感知器、KNN、CART 到 KDDCup99 上的九个模型；另一头把一份 Logisim 电路做成了「功能一致、外观不同」的去重改版。</p>
+<p>第三件是工具链：给插件作者做的影子环境（独立配置目录、独立进程和端口的第二个应用窗口）、部署 OpenCut AI 并接上连接器、升级 Git、给应用搭一个 Everything 搜索连接器。</p>
+<h2 id="和上周对账" tabindex="-1">和上周对账</h2>
+<p>上周留了五件事：</p>
+<ul>
+<li><strong>电脑操作插件：把 UI Automation 的真机验收收尾，目录与流程说明落进仓库，跑一次跨天长任务验证重连</strong> —— 真机验收上周已收，这周往前走了一大步：子会话模式从可行性研究做到真机端到端打通；目录与流程说明已在仓库里；跨天长任务确实在跑——两段主会话分别从 11-23 和 12-04 一直用到现在，这周仍在往里加功能。</li>
+<li><strong>Kaggle：v10 的 8B 模型跑完并提交，先看能不能摸到前十的 0.804</strong> —— 本周零会话、零提交，分数停在 0.578。挂了两周。</li>
+<li><strong>QQbot：批次 A 九项 + 本地仓库收口（第四次）</strong> —— 本周零会话，第五次落空。</li>
+<li><strong>课业：实验报告与作品集收尾</strong> —— 大推进：模式识别实验一至五全部交付，贪吃蛇去重改造与设计报告完成。</li>
+<li><strong>影视流水线：用 MCP 真跑一遍完整项目</strong> —— 本周零会话，第二次落空。</li>
+</ul>
+<p>另外，上周对账里提到的「大富翁 v3.6.0 进真实直播间」这周同样是零会话、零提交，第五次落空。</p>
+<h2 id="节奏" tabindex="-1">节奏</h2>
+<p>周五晚上起手是贪吃蛇的电路改造，周六转去写模式识别实验五，周日一口气把实验一至四补完，同时穿插三场桌面自动化基准。周一处理零碎：鹈鹕动画、Everything 连接器。周二最杂：清理过程文件、iDroid 评估、OpenCut 部署、Git 升级、复习可视化。周三、周四回到插件：影子环境、脚本 Agent 诊断、子会话四波次收拢、真机验收与修复。周五是最后一轮验收、下拉对比度修复，以及这篇周记。</p>
+<h2 id="其他" tabindex="-1">其他</h2>
+<ul>
+<li>影子环境 <code>virtual-harness</code> 从 12-16 晚上写到 12-18 中午：一百七十八条用户消息、四百三十五轮工具调用，做出了 create / list / status / logs / restart / stop / destroy 全套命令和架构、安全、验证三份文档，演示实例已经停掉销毁，只留模板缓存。</li>
+<li>OpenCut AI 部署花了三小时：Web 端用 bun 起来、Docker 里三个依赖容器全部健康，还写了连接器插件。</li>
+<li>DSH 本体本周没有提交，但工作树里多了几样东西：Everything 搜索连接器、过程文件清理清单、一份针对「脚本」Agent 的诊断报告、Git 从 2024 年的版本升到 v2.56.1。</li>
+<li>手机上的 iDroid 装上了，APK 校验一致、能看到欢迎页，但存储只剩 12GB，离官方要求的 50GB 还差得远。</li>
+<li>本周没有新增或更新的经验卡。</li>
+</ul>
+<h2 id="下周" tabindex="-1">下周</h2>
+<ul>
+<li>电脑操作插件：把 12-18 验收里未覆盖的场景（子会话内的批量动作、网页工具、重启后的持久化）补测，再推远程</li>
+<li>课业：实验报告交作业，收尾</li>
+<li>QQbot：批次 A 九项 + 本地仓库收口（第五次）</li>
+<li>Kaggle：v10 提交（挂了两周）</li>
+<li>影视流水线：用 MCP 真跑一遍完整项目（第二次落空）</li>
+</ul>
+
+      </div>
+      <footer class="article-foot">
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-18-coursework.html"><span class="dir">← 上一篇</span> 2026-12-12 – 12-18 周记：课业：五份模式识别实验与一次电路去重</a>
+        <a href="/inside/blog.html"><span class="dir">目录</span></a>
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-18-evolution-computer-use.html"><span class="dir">下一篇 →</span> 2026-12-12 – 12-18 周记：电脑操作插件：给程序开一个子会话桌面</a>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="文章目录">
+  <p class="toc-title">Contents</p>
+  <ul><li class="toc-h2"><a href="#%E8%BF%99%E4%B8%80%E5%91%A8">这一周</a></li><li class="toc-h2"><a href="#%E5%92%8C%E4%B8%8A%E5%91%A8%E5%AF%B9%E8%B4%A6">和上周对账</a></li><li class="toc-h2"><a href="#%E8%8A%82%E5%A5%8F">节奏</a></li><li class="toc-h2"><a href="#%E5%85%B6%E4%BB%96">其他</a></li><li class="toc-h2"><a href="#%E4%B8%8B%E5%91%A8">下周</a></li></ul>
+</nav>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>© 2026 thefreedomdoor</span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/toc.js" defer></script>
+</body>
+</html>
