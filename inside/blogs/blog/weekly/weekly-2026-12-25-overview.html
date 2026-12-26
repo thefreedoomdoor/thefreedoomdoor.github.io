@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-19 – 12-25 周记：概览 · thefreedomdoor&#39;s blog</title>
+<meta name="description" content="四十段会话、一万五千六百五十八次工具调用：电脑操作插件收尾子会话后又做了一轮架构升级，全量测试从七百四十一项涨到一千九百八十三项；课业交掉实验六和一份十一页的作业三。">
+<meta name="theme-color" content="#08090a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026-12-19 – 12-25 周记：概览 · thefreedomdoor&#39;s blog">
+<meta property="og:description" content="四十段会话、一万五千六百五十八次工具调用：电脑操作插件收尾子会话后又做了一轮架构升级，全量测试从七百四十一项涨到一千九百八十三项；课业交掉实验六和一份十一页的作业三。">
+<meta property="og:url" content="https://thefreedomdoor.dpdns.org/inside/blogs/blog/weekly/weekly-2026-12-25-overview.html">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/print.css" media="print">
+<link rel="stylesheet" href="/assets/css/prose.css">
+
+</head>
+<body class="">
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="/">thefreedomdoor<span class="brand-dot">.</span></a>
+    <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></div>
+
+<main class="article-page">
+  <div class="article-shell">
+    <article class="article">
+      <header class="article-head">
+        <p class="kicker">NOTE · 2026</p>
+        <h1>2026-12-19 – 12-25 周记：概览</h1>
+        <div class="article-meta">
+          <time datetime="2026-12-25">2026-12-25</time>
+          <span class="dot"></span>
+          <span>1375 字 · 4 分钟</span>
+          <span class="dot"></span><span>周记 · 项目</span>
+        </div>
+        <p class="article-summary">四十段会话、一万五千六百五十八次工具调用：电脑操作插件收尾子会话后又做了一轮架构升级，全量测试从七百四十一项涨到一千九百八十三项；课业交掉实验六和一份十一页的作业三。</p>
+      </header>
+      <div class="article-body prose">
+<h2 id="这一周" tabindex="-1">这一周</h2>
+<p>窗口内四十段会话（其中三段是同一段主会话的重复副本），三千一百九十九条用户消息、一万五千六百五十八次工具调用，分布在四个工作目录：电脑操作插件三十一段、课业实验四段、DSH 本体与工具链四段、博客一段。这些数字里混着大量系统提醒、自动检查点和重复副本，手打的消息远少于此，但量级说明这周基本都泡在插件里。</p>
+<p>主线仍是电脑操作插件，而且分成了前后两半：前一半（12-19 到 12-21）用七个提交收尾子会话——切模式即时生效、子会话的启动项隔离、横幅与浮层置顶、预览确认弹窗、容器加固、两轮只读分支评审；后一半（12-23 起）是一次没提交的架构升级——插件自带固定版本的 Chromium 无头内核，前台授权变成带目标、动作与时限的一次性许可，打包与卸载脚本一起补上。全量测试从上周的七百四十一项涨到一千九百八十三项。</p>
+<p>第二件是课业：实验六的时间序列异常检测报告、一份十一页的作业三（贝叶斯网与 SVM）、把一份 PDF 末页封面还原成 Word，都在这周交付。</p>
+<p>第三件是 DSH 本体的两个小坑：会话截断和会话频繁压缩。它们其实是一个旋钮的两个方向——把最大输出调到 38.4 万治好了截断，一周后同一个 38.4 万又把压缩阈值压到四万，只好调回 32K。</p>
+<h2 id="和上周对账" tabindex="-1">和上周对账</h2>
+<p>上周留了五件事：</p>
+<ul>
+<li><strong>电脑操作插件：把 12-18 验收里未覆盖的场景（子会话内的批量动作、网页工具、重启后的持久化）补测，再推远程</strong> —— 没有按这张清单补测，走的是另一条路：先收尾子会话（七个提交），再做架构升级。网页工具顺带被解决了——浏览器不再借系统 Edge/Chrome，改用插件内置的固定版本 Chromium，自测里的浏览器流程不再跳过。持久化反而暴露成痛点：用户反复抱怨重启后设置回到后台模式、切换模式「保存中」太久、开机自启的 Steam 被关掉，最新一轮改动还在等一次完整重启来验证。远程没动。</li>
+<li><strong>课业：实验报告交作业，收尾</strong> —— 完成。实验六、作业三、封面还原、作品集报告四件都在本周落盘。</li>
+<li><strong>QQbot：批次 A 九项 + 本地仓库收口（第五次）</strong> —— 本周零会话，第六次落空。</li>
+<li><strong>Kaggle：v10 提交（挂了两周）</strong> —— 本周零会话，挂到第三周。</li>
+<li><strong>影视流水线：用 MCP 真跑一遍完整项目（第二次落空）</strong> —— 本周零会话，第三次落空。</li>
+</ul>
+<p>上周对账里提过的「大富翁 v3.6.0 进真实直播间」，这周同样零会话、零提交，第六次落空。</p>
+<h2 id="节奏" tabindex="-1">节奏</h2>
+<p>周五晚上起手是截断排查（12-19 下午到 12-20 下午），中间穿插实验六报告（12-19 傍晚）和技能安装（12-19 深夜）。12-19 一天里插件落了四个提交，其中一个是切模式即时生效与子会话启动项隔离的真机验收。</p>
+<p>12-20 最杂：上午修实验报告的数学下划线、提取 PDF 封面；晚上开始把 Windows 的 ESD 转成 ISO 装进虚拟机，同时插件侧有十一小段子 Agent 会话。12-21 下午是子会话容器的两轮只读评审，八段子 Agent。12-22 整天没有会话，只有仓库里项目卡片与文档的更新。</p>
+<p>12-23 中午新开一段改造会话，到 12-25 傍晚都在里面：当天 322 条用户消息、871 次工具调用，12-24 是 22 条用户消息、569 次工具调用，12-25 只剩 3 条用户消息、110 次工具调用——收尾阶段用户主要在说「做做做」。12-24 下午另外排查了 PTC 模式的频繁压缩，傍晚写了作业三。</p>
+<h2 id="其他" tabindex="-1">其他</h2>
+<ul>
+<li><strong>给输出定个形状</strong>：12-19 深夜从公开仓库安装了一个输出风格技能（<code>https://github.com/ayghri/i-have-adhd</code>），十二条用户消息、九十三次工具调用。之后「先给答案、编号步骤、结尾给一个两分钟内的下一步」成了这个仓库的默认说明。</li>
+<li><strong>把 ESD 转成 ISO</strong>：用户明确不要在这台机器上装 Windows，只要把 Windows 11 的 ESD 转成 ISO 给 VMware 用；转完能开机，卡在虚拟机网络——宿主两个虚拟网络服务停着、网段退化成自动私有地址，改成自动启动并恢复网段后，客户机拿到了地址、任务栏显示已连接。外网访问还等用户验证。</li>
+<li>本周没有新增或更新的经验卡。</li>
+</ul>
+<h2 id="下周" tabindex="-1">下周</h2>
+<ul>
+<li>电脑操作插件：完整重启后复验启动项看护（主会话的 Steam 不被关、子会话里不出现 explorer/Steam），把 12-23 起的内置 Chromium 与 L3 改动提交并推远程</li>
+<li>课业：确认实验六与作业三交付，清掉遗留</li>
+<li>QQbot：批次 A 九项 + 本地仓库收口（第六次）</li>
+<li>Kaggle：v10 提交（挂了三周）</li>
+<li>影视流水线：用 MCP 真跑一遍完整项目（第三次落空）</li>
+</ul>
+
+      </div>
+      <footer class="article-foot">
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-25-coursework.html"><span class="dir">← 上一篇</span> 2026-12-19 – 12-25 周记：课业：实验六、十一页作业三和一张封面</a>
+        <a href="/inside/blog.html"><span class="dir">目录</span></a>
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-25-evolution-computer-use.html"><span class="dir">下一篇 →</span> 2026-12-19 – 12-25 周记：电脑操作插件：换掉系统浏览器，给前台加一道闸</a>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="文章目录">
+  <p class="toc-title">Contents</p>
+  <ul><li class="toc-h2"><a href="#%E8%BF%99%E4%B8%80%E5%91%A8">这一周</a></li><li class="toc-h2"><a href="#%E5%92%8C%E4%B8%8A%E5%91%A8%E5%AF%B9%E8%B4%A6">和上周对账</a></li><li class="toc-h2"><a href="#%E8%8A%82%E5%A5%8F">节奏</a></li><li class="toc-h2"><a href="#%E5%85%B6%E4%BB%96">其他</a></li><li class="toc-h2"><a href="#%E4%B8%8B%E5%91%A8">下周</a></li></ul>
+</nav>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>© 2026 thefreedomdoor</span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/toc.js" defer></script>
+</body>
+</html>

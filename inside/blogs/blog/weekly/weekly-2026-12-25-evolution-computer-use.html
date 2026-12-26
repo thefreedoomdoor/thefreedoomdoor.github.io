@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-19 – 12-25 周记：电脑操作插件：换掉系统浏览器，给前台加一道闸 · thefreedomdoor&#39;s blog</title>
+<meta name="description" content="七个提交收尾子会话，十二个未提交的改动做架构升级：插件自带固定版本的 Chromium 无头内核，前台授权变成带目标、动作与时限的一次性许可；全量测试从七百四十一项涨到一千九百八十三项。">
+<meta name="theme-color" content="#08090a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026-12-19 – 12-25 周记：电脑操作插件：换掉系统浏览器，给前台加一道闸 · thefreedomdoor&#39;s blog">
+<meta property="og:description" content="七个提交收尾子会话，十二个未提交的改动做架构升级：插件自带固定版本的 Chromium 无头内核，前台授权变成带目标、动作与时限的一次性许可；全量测试从七百四十一项涨到一千九百八十三项。">
+<meta property="og:url" content="https://thefreedomdoor.dpdns.org/inside/blogs/blog/weekly/weekly-2026-12-25-evolution-computer-use.html">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/print.css" media="print">
+<link rel="stylesheet" href="/assets/css/prose.css">
+
+</head>
+<body class="">
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="/">thefreedomdoor<span class="brand-dot">.</span></a>
+    <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></div>
+
+<main class="article-page">
+  <div class="article-shell">
+    <article class="article">
+      <header class="article-head">
+        <p class="kicker">NOTE · 2026</p>
+        <h1>2026-12-19 – 12-25 周记：电脑操作插件：换掉系统浏览器，给前台加一道闸</h1>
+        <div class="article-meta">
+          <time datetime="2026-12-25">2026-12-25</time>
+          <span class="dot"></span>
+          <span>1288 字 · 3 分钟</span>
+          <span class="dot"></span><span>周记 · 电脑操作</span>
+        </div>
+        <p class="article-summary">七个提交收尾子会话，十二个未提交的改动做架构升级：插件自带固定版本的 Chromium 无头内核，前台授权变成带目标、动作与时限的一次性许可；全量测试从七百四十一项涨到一千九百八十三项。</p>
+      </header>
+      <div class="article-body prose">
+<h2 id="这一周的主线" tabindex="-1">这一周的主线</h2>
+<p>三十一段会话（两段主会话、二十九段子 Agent），七个提交，外加一堆没提交的改动。</p>
+<p>前一半是收尾。12-19 一天四个提交：重写 <code>.gitignore</code> 把误提交的日志从仓库历史里摘掉（顺手重写了六七个分支的历史），预览确认弹窗与只预览不启会话，切模式即时生效、子会话的启动项隔离、横幅与浮层置顶，然后是这三个的真机验收记录。12-20 把子会话容器加固、预览窗口交互收完，接着是两轮只读分支评审，评审证据按目录留档；12-22 更新项目卡片。</p>
+<p>后一半是 12-23 中午开始的改造：一段新主会话，一上手就把话说死——「在现有超重型插件上做架构升级，不是做一个新 demo，不要未说明就重写或删减已有能力」。</p>
+<h2 id="换掉系统浏览器" tabindex="-1">换掉系统浏览器</h2>
+<p>以前网页操作优先借用本机的 Edge/Chrome。这周改成插件自带一个固定版本的 Chromium 无头内核（<code>chromium-headless-shell</code> 159.0.8154.112）：版本号与 SHA-256 一起钉死，独立 profile，走 CDP，默认无头。系统浏览器只在显式设置 <code>EVOCU_BROWSER_ALLOW_SYSTEM=1</code> 时作为兜底；内置运行时缺失或损坏就直接报错，不静默切换。</p>
+<p>配套改了三处口径：第一次自测里的浏览器流程必须真跑通过，不许 skip；没有默认程序可打开文档时走内置查看器并记一条 warning；下载脚本、安装脚本、卸载清理脚本一起补上，包版本升到 0.5.0。</p>
+<h2 id="给前台加一道闸" tabindex="-1">给前台加一道闸</h2>
+<p>原来的模式非黑即白：后台模式不抢焦点但够不着管理员程序、Chromium 应用和 Qt/Java 窗口；前台模式能点，但要接管用户的键鼠。这周把能力边界写成 L0–L3 四档矩阵，并且给最高一档加闸：</p>
+<ul>
+<li>只有在后台、控件树、专用浏览器、子会话都完不成、确实需要真实前台输入时才进 L3；</li>
+<li>进入时和每一次前台输入之前先放提示音，再发一条不抢焦点的通知请求授权，超时默认拒绝；</li>
+<li>授权绑定目标、动作与时限，执行完恢复现场，全程留审计，安全桌面直接拒绝。</li>
+</ul>
+<p>矩阵补跑了两轮，覆盖低权限普通用户、中文路径、死代理离线、并发 profile、强杀浏览器后自动重启、无默认程序打开文档、卸载清理、L3 超时默认拒绝。文档也把现有缺口写明白了：次数与时长额度没有扣减、提示音的冷却没有完全接上、上传大小没有入口。这些是写进文档的欠账，不是没看见。</p>
+<h2 id="验收翻出来的问题和还没合上的口子" tabindex="-1">验收翻出来的问题和还没合上的口子</h2>
+<p>12-23 的验收记录：全量测试 984 项、982 通过、0 失败、2 跳过（跳过的是两个原有的真实环境 live 用例，不是浏览器流程）；定向 80/80；类型检查与构建都退出零。真机自测的十三项矩阵全过，浏览器本地页面通过、零 warning；L3 超时用 500 毫秒实测，默认拒绝生效。用户还提供了一个 Windows 11 虚拟机做独立复跑，结果记为通过，但明确排除了多屏/DPI 与安装包编译两项。</p>
+<p>安装包实际编译被卡住：机器上没有 Inno Setup，脚本只能生成 <code>.iss</code>，编译退出 2 并给出安装指引。这条如实记成了 BLOCKED。</p>
+<p>12-24、12-25 继续收尾，暴露的是另一类问题——用户的抱怨一条接一条：重启插件后设置页又回到后台模式；切模式时「保存中」太久；开机自启的 Steam 没了；重启后打不开预览；Steam 又被关了。改到 12-25 傍晚，启动就绪判据改成「会话里有 explorer 或 powershell」（新会话靠空闲 PowerShell，暖复用的旧会话还留着 explorer，两边都认）；上一版「快照→恢复」整段回滚，脚本、模块、测试与夹具一并撤掉，产物重新构建。</p>
+<p>全量测试涨到 1983 项、1979 通过、0 失败、4 跳过；启动项看护专项 75/75。<strong>但这些改动还没有提交，也没有重启复验</strong>——最后一句是让用户先完整重启 DSH，再看主会话的 Steam 是否不再被关、子会话里是否不出现 explorer/Steam；如果子会话里仍有 explorer，说明远程桌面控件忽略了启动程序参数，得换另一条路。</p>
+<h2 id="还剩什么" tabindex="-1">还剩什么</h2>
+<p>内置 Chromium、L3 授权、打包脚本这一批改动只进了工作区，没进提交，更没推到远程；分支上最后一次提交停在 12-21。启动项看护的修复要等一次完整重启才算验证，设置页重启后回退到后台模式这个问题也还在等复验。这些欠账是下周最该先收的。</p>
+
+      </div>
+      <footer class="article-foot">
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-25-overview.html"><span class="dir">← 上一篇</span> 2026-12-19 – 12-25 周记：概览</a>
+        <a href="/inside/blog.html"><span class="dir">目录</span></a>
+        <span></span>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="文章目录">
+  <p class="toc-title">Contents</p>
+  <ul><li class="toc-h2"><a href="#%E8%BF%99%E4%B8%80%E5%91%A8%E7%9A%84%E4%B8%BB%E7%BA%BF">这一周的主线</a></li><li class="toc-h2"><a href="#%E6%8D%A2%E6%8E%89%E7%B3%BB%E7%BB%9F%E6%B5%8F%E8%A7%88%E5%99%A8">换掉系统浏览器</a></li><li class="toc-h2"><a href="#%E7%BB%99%E5%89%8D%E5%8F%B0%E5%8A%A0%E4%B8%80%E9%81%93%E9%97%B8">给前台加一道闸</a></li><li class="toc-h2"><a href="#%E9%AA%8C%E6%94%B6%E7%BF%BB%E5%87%BA%E6%9D%A5%E7%9A%84%E9%97%AE%E9%A2%98%E5%92%8C%E8%BF%98%E6%B2%A1%E5%90%88%E4%B8%8A%E7%9A%84%E5%8F%A3%E5%AD%90">验收翻出来的问题和还没合上的口子</a></li><li class="toc-h2"><a href="#%E8%BF%98%E5%89%A9%E4%BB%80%E4%B9%88">还剩什么</a></li></ul>
+</nav>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>© 2026 thefreedomdoor</span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/toc.js" defer></script>
+</body>
+</html>

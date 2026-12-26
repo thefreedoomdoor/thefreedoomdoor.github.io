@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-19 – 12-25 周记：杂记：截断与压缩之间的一次折返，和一台虚拟机的网络 · thefreedomdoor&#39;s blog</title>
+<meta name="description" content="同一周里，会话截断被 38.4 万的最大输出治好，又因为 38.4 万把压缩阈值压到四万被调回 32K；另一头把 Windows 的 ESD 转成 ISO 装进虚拟机，修好停掉的虚拟网络服务。">
+<meta name="theme-color" content="#08090a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026-12-19 – 12-25 周记：杂记：截断与压缩之间的一次折返，和一台虚拟机的网络 · thefreedomdoor&#39;s blog">
+<meta property="og:description" content="同一周里，会话截断被 38.4 万的最大输出治好，又因为 38.4 万把压缩阈值压到四万被调回 32K；另一头把 Windows 的 ESD 转成 ISO 装进虚拟机，修好停掉的虚拟网络服务。">
+<meta property="og:url" content="https://thefreedomdoor.dpdns.org/inside/blogs/blog/weekly/weekly-2026-12-25-dsh.html">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/print.css" media="print">
+<link rel="stylesheet" href="/assets/css/prose.css">
+
+</head>
+<body class="">
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="/">thefreedomdoor<span class="brand-dot">.</span></a>
+    <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/inside/blog.html" aria-current="page">Blog</a><a class="nav-link" href="/inside/about.html">ContactMe</a></div>
+
+<main class="article-page">
+  <div class="article-shell">
+    <article class="article">
+      <header class="article-head">
+        <p class="kicker">NOTE · 2026</p>
+        <h1>2026-12-19 – 12-25 周记：杂记：截断与压缩之间的一次折返，和一台虚拟机的网络</h1>
+        <div class="article-meta">
+          <time datetime="2026-12-25">2026-12-25</time>
+          <span class="dot"></span>
+          <span>904 字 · 2 分钟</span>
+          <span class="dot"></span><span>周记 · 工具链</span>
+        </div>
+        <p class="article-summary">同一周里，会话截断被 38.4 万的最大输出治好，又因为 38.4 万把压缩阈值压到四万被调回 32K；另一头把 Windows 的 ESD 转成 ISO 装进虚拟机，修好停掉的虚拟网络服务。</p>
+      </header>
+      <div class="article-body prose">
+<h2 id="截断-先找是不是上游" tabindex="-1">截断：先找是不是上游</h2>
+<p>12-19 下午到 12-20 下午，四十二条用户消息、六百零四次工具调用。问题很直白：电脑操作插件的会话总被截断——是真的输出过长，还是软件问题，还是上游的问题？</p>
+<p>查到最后是一个已确认的第三方问题：改路由配置会触发整张模型列表重建，把手工设在模型输出项里的最大 token 数覆盖掉。也就是说，用户以为设了 38.4 万，实际被改回了默认值。正确的位置是路由分组自己的「Max output」，不是模型级配置。执行之后，六个 profile 的分组都写入了 <code>maxTokens: 384000</code>，供应商配置里的分组输出也是 38.4 万，等五秒没有再被改回；随后重建的配置文件里也是同一个值。</p>
+<p>留了一句下一步：完全退出并重开，再发一条可能长输出的消息验证截断是否消失。这条复验记录这周没有出现。</p>
+<h2 id="压缩-38-4-万反过来吃掉了上下文" tabindex="-1">压缩：38.4 万反过来吃掉了上下文</h2>
+<p>12-24 中午，十五分钟，十五条用户消息、一百九十九次工具调用。新问题：PTC 模式在插件的新会话里，两三次思考就压缩一次。</p>
+<p>原因正好接上上周那个改动：最大输出 38.4 万太贪心，把上下文预算吃掉，压缩阈值从 80 万 tokens 掉到大约四万。修法是把这个值调回 <strong>32K</strong>——压缩阈值回到 80 万 tokens。另外建议把新任务的默认预设从 PTC 改回标准模式。</p>
+<p>两个坑是同一个旋钮的两个方向：38.4 万治了截断、压了压缩；32K 反过来。这次同样要重启应用才能生效，周内也没有复验记录。</p>
+<h2 id="把-esd-转成-iso-然后修虚拟机的网" tabindex="-1">把 ESD 转成 ISO，然后修虚拟机的网</h2>
+<p>12-20 晚上到 12-23 中午，五十三条用户消息、三百九十八次工具调用。需求被用户反复强调：不要在这台机器上装 Windows，只要把 Windows 11 的 ESD 转成 ISO，给 VMware 用。</p>
+<p>转完之后虚拟机确实起来了，接着是用户抱怨机器变慢、虚拟机连不上网。本机没有 7-Zip，只有一个别的压缩工具，工具链是拼出来的。最后定位到网络问题不在客户机：宿主的两个虚拟网络服务（DHCP 与 NAT）停着，改成自动启动并拉起；其中一个虚拟网卡退化成自动私有地址（169.254 段），改回正常的私有网段，重启 NAT。</p>
+<p>结果：客户机通过 DHCP 拿到了地址，任务栏网络图标显示已连接。下一步留给用户验证 Edge 能不能打开外网页面；如果不能，再进子会话里看虚拟机。</p>
+<h2 id="给输出定个形状" tabindex="-1">给输出定个形状</h2>
+<p>12-19 深夜到 12-20 零点，十二条用户消息、九十三次工具调用。从公开仓库 <code>https://github.com/ayghri/i-have-adhd</code> 安装了一个输出风格技能：先给答案或下一步动作，多步骤编号，每条控制在可执行范围，结尾给一个两分钟内能做完的下一步，每组列表最多五条。安装之后，这份风格说明成了这个仓库里的 <code>AGENTS.md</code>。</p>
+<h2 id="还剩什么" tabindex="-1">还剩什么</h2>
+<p>截断与压缩的两次修改都在等重启确认；虚拟机的网络通了，外网访问还差用户一次点击。这三条都不需要新代码，只差一次复验。</p>
+
+      </div>
+      <footer class="article-foot">
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-18-evolution-computer-use.html"><span class="dir">← 上一篇</span> 2026-12-12 – 12-18 周记：电脑操作插件：给程序开一个子会话桌面</a>
+        <a href="/inside/blog.html"><span class="dir">目录</span></a>
+        <a href="/inside/blogs/blog/weekly/weekly-2026-12-25-coursework.html"><span class="dir">下一篇 →</span> 2026-12-19 – 12-25 周记：课业：实验六、十一页作业三和一张封面</a>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="文章目录">
+  <p class="toc-title">Contents</p>
+  <ul><li class="toc-h2"><a href="#%E6%88%AA%E6%96%AD-%E5%85%88%E6%89%BE%E6%98%AF%E4%B8%8D%E6%98%AF%E4%B8%8A%E6%B8%B8">截断：先找是不是上游</a></li><li class="toc-h2"><a href="#%E5%8E%8B%E7%BC%A9-38-4-%E4%B8%87%E5%8F%8D%E8%BF%87%E6%9D%A5%E5%90%83%E6%8E%89%E4%BA%86%E4%B8%8A%E4%B8%8B%E6%96%87">压缩：38.4 万反过来吃掉了上下文</a></li><li class="toc-h2"><a href="#%E6%8A%8A-esd-%E8%BD%AC%E6%88%90-iso-%E7%84%B6%E5%90%8E%E4%BF%AE%E8%99%9A%E6%8B%9F%E6%9C%BA%E7%9A%84%E7%BD%91">把 ESD 转成 ISO，然后修虚拟机的网</a></li><li class="toc-h2"><a href="#%E7%BB%99%E8%BE%93%E5%87%BA%E5%AE%9A%E4%B8%AA%E5%BD%A2%E7%8A%B6">给输出定个形状</a></li><li class="toc-h2"><a href="#%E8%BF%98%E5%89%A9%E4%BB%80%E4%B9%88">还剩什么</a></li></ul>
+</nav>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>© 2026 thefreedomdoor</span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/toc.js" defer></script>
+</body>
+</html>
