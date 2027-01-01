@@ -1,5 +1,61 @@
 [
   {
+    "title": "2026-12-26 – 2027-01-01 周记：电脑操作插件：一周十个版本",
+    "url": "/inside/blogs/blog/weekly/weekly-2027-01-01-evolution-computer-use.html",
+    "date": "2027-01-01",
+    "tags": [
+      "周记",
+      "电脑操作"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "47 个提交、十个正式版本加一个 0.9 测试版：插件从 0.5.0 发到 0.8.1，用真模型 A/B 砍轮次和图片，补上自进化门禁、桌面 OCR 与自适应思考强度，中间还经历了一次只读审查。"
+  },
+  {
+    "title": "2026-12-26 – 2027-01-01 周记：概览",
+    "url": "/inside/blogs/blog/weekly/weekly-2027-01-01-overview.html",
+    "date": "2027-01-01",
+    "tags": [
+      "周记",
+      "项目"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "去重后 37 段会话、5,310 次工具调用：插件一周连发十个版本到 0.8.1，课业把四节点 Hadoop 集群跑通，顺手拆了 DSH-tui、理顺双网卡和一堆开机自启。"
+  },
+  {
+    "title": "2026-12-26 – 2027-01-01 周记：课业：四节点 Hadoop 集群与两次 Spark 作业",
+    "url": "/inside/blogs/blog/weekly/weekly-2027-01-01-coursework.html",
+    "date": "2027-01-01",
+    "tags": [
+      "周记",
+      "课业"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "四台虚拟机的 Hadoop/Spark 集群从建节点、配地址到跑完 S3 与 S4：集群侧 118 秒对本地 175 秒，S4 三次均值 39.8 秒对单机 138.6 秒，中间撞上一次 VirtualBox 崩溃后重跑成功。"
+  },
+  {
+    "title": "2026-12-26 – 2027-01-01 周记：杂记：拆掉 DSH-tui、两块网卡和一堆开机自启",
+    "url": "/inside/blogs/blog/weekly/weekly-2027-01-01-dsh.html",
+    "date": "2027-01-01",
+    "tags": [
+      "周记",
+      "工具链"
+    ],
+    "folder": [
+      "weekly"
+    ],
+    "pin": false,
+    "summary": "删掉一个早就不兼容的 TUI 旧壳，把双网卡的路由定成 WiFi 优先、网线留给虚拟机，再把 MySQL 与 ChatGPT 的开机自启改成手动。"
+  },
+  {
     "title": "2026-12-19 – 12-25 周记：电脑操作插件：换掉系统浏览器，给前台加一道闸",
     "url": "/inside/blogs/blog/weekly/weekly-2026-12-25-evolution-computer-use.html",
     "date": "2026-12-25",
